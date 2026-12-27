@@ -5,7 +5,7 @@ struct PlayTystIntent: AudioPlaybackIntent {
     static let description = IntentDescription("Plays your last sound.")
 
     func perform() async throws -> some IntentResult {
-        await PlaybackBridge.setPlaying?(true)
+        await PlaybackBridge.setPlaying(true)
         return .result()
     }
 }
@@ -15,7 +15,7 @@ struct StopTystIntent: AudioPlaybackIntent {
     static let description = IntentDescription("Fades your sound out.")
 
     func perform() async throws -> some IntentResult {
-        await PlaybackBridge.setPlaying?(false)
+        await PlaybackBridge.setPlaying(false)
         return .result()
     }
 }
@@ -31,7 +31,7 @@ struct SetTystPlayingIntent: SetValueIntent, AudioPlaybackIntent {
     init(playing: Bool) { value = playing }
 
     func perform() async throws -> some IntentResult {
-        await PlaybackBridge.setPlaying?(value)
+        await PlaybackBridge.setPlaying(value)
         return .result()
     }
 }

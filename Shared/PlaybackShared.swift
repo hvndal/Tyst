@@ -27,5 +27,9 @@ struct NowPlaying: Codable, Sendable, Equatable {
 /// process, so widgets, controls and Siri reach the same engine.
 @MainActor
 enum PlaybackBridge {
-    static var setPlaying: ((Bool) async -> Void)?
+    static var handler: (@MainActor @Sendable (Bool) async -> Void)?
+
+    static func setPlaying(_ playing: Bool) async {
+        await handler?(playing)
+    }
 }

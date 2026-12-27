@@ -108,7 +108,7 @@ struct ReportPreview: View {
 
     var body: some View {
         NavigationStack {
-            PDFPage(url: file.url)
+            SheetViewer(url: file.url)
                 .navigationTitle("For Your Audiologist")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -119,7 +119,7 @@ struct ReportPreview: View {
     }
 }
 
-private struct PDFPage: UIViewRepresentable {
+private struct SheetViewer: UIViewRepresentable {
     let url: URL
     func makeUIView(context: Context) -> PDFView {
         let view = PDFView()

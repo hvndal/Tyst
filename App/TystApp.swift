@@ -10,7 +10,7 @@ struct TystApp: App {
         let model = AppModel()
         _model = State(initialValue: model)
         // Widgets, Control Center and Siri may start the app just to play.
-        PlaybackBridge.setPlaying = { playing in await model.setPlaying(playing) }
+        PlaybackBridge.handler = { playing in await model.setPlaying(playing) }
     }
 
     var body: some Scene {
