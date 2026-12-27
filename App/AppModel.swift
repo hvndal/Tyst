@@ -1,4 +1,3 @@
-import ActivityKit
 import Foundation
 import Observation
 import SwiftUI
@@ -63,7 +62,7 @@ final class AppModel {
     private var started = false
     private var previewTask: Task<Void, Never>?
     private var listeningTask: Task<Void, Never>?
-    private var activity: Activity<NowPlayingAttributes>?
+    private var activityTask: Task<Void, Never>?
 
     init() {
         let defaults = UserDefaults.standard
@@ -194,18 +193,17 @@ final class AppModel {
         }
     }
 
+    /// Updates run one after another so a stop can never overtake a start.
     private func updateActivity() {
-        let content = ActivityContent(
-            state: NowPlayingAttributes.ContentState(title: sound.title, symbol: sound.symbol), staleDate: nil)
-        if isPlaying {
-            if let activity {
-                Task { await activity.update(content) }
-            } else if ActivityAuthorizationInfo().areActivitiesEnabled {
-                activity = try? Activity.request(attributes: NowPlayingAttributes(), content: content)
+        let previous = activityTask
+        let playing = isPlaying, title = sound.title, symbol = sound.symbol
+        activityTask = Task {
+            await previous?.value
+            if playing {
+                await LiveActivity.show(title: title, symbol: symbol)
+            } else {
+                await LiveActivity.end()
             }
-        } else if let activity {
-            self.activity = nil
-            Task { await activity.end(nil, dismissalPolicy: .immediate) }
         }
     }
 
