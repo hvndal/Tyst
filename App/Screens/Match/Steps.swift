@@ -427,7 +427,7 @@ struct BlendDial: View {
             DragGesture(minimumDistance: 4)
                 .onChanged { value in
                     let center = Theme.Size.dial / 2 + Theme.Spacing.m
-                    let angle = atan2(value.location.x - center, center - value.location.y) * 180 / .pi
+                    let angle = atan2(Double(value.location.x - center), Double(center - value.location.y)) * 180 / .pi
                     guard let start = dragStart else {
                         dragStart = (angle, position)
                         return
