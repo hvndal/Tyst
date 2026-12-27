@@ -27,6 +27,8 @@ struct QuietResetView: View {
                     .multilineTextAlignment(.center)
                 if phase == .running {
                     Text("\(remaining)").font(Theme.Typography.numeral)
+                        .contentTransition(.numericText(countsDown: true))
+                        .animation(Motion.fadeIn, value: remaining)
                         .accessibilityLabel("\(remaining) seconds left")
                 }
                 Spacer()
@@ -46,6 +48,7 @@ struct QuietResetView: View {
             }
             .foregroundStyle(Theme.Colors.textPrimary)
             .padding(Theme.Spacing.l)
+            .animation(Motion.calmLayout, value: phase)
         }
         .onDisappear { if phase == .running { stop() } }
         .onChange(of: app.disconnects) { stop(); phase = .ready }

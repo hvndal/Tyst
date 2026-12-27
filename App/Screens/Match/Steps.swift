@@ -5,15 +5,21 @@ import TystDesign
 import TystHealth
 
 struct WelcomeStep: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let model: CalibrationModel
+    @State private var breath = 0.0
 
     var body: some View {
         StepLayout(title: "Meet the note that matches your ringing.",
                    detail: "Then play calming music and nature sounds with that exact note gently carved out.") {
-            LivingWaveShape(depth: 1, notches: [0.7])
+            LivingWaveShape(phase: breath, depth: 1, notches: [0.7])
                 .stroke(Theme.Colors.accent, style: StrokeStyle(lineWidth: Theme.Size.waveLine, lineCap: .round))
                 .frame(height: Theme.Size.wave)
                 .accessibilityHidden(true)
+                .onAppear {
+                    guard !reduceMotion else { return }
+                    withAnimation(Motion.breathing) { breath = 0.25 }
+                }
             GoodToKnowCard()
         } actions: {
             Button("Get started") { model.advance() }.buttonStyle(PrimaryButtonStyle())
@@ -113,6 +119,7 @@ struct HeadphonesStep: View {
             self.side = nil
         } label: {
             Label(title, systemImage: done ? "checkmark" : "ear")
+                .contentTransition(.symbolEffect(.replace))
         }
         .buttonStyle(SecondaryButtonStyle())
         .disabled(side == nil)
@@ -121,14 +128,17 @@ struct HeadphonesStep: View {
 
 struct HearingCheckStep: View {
     let model: CalibrationModel
+    @State private var answers = 0
 
     var body: some View {
         StepLayout(title: "Tap when you hear the beep",
                    detail: "The beeps are very soft. Some will be too quiet to hear, and that is expected.") {
             VStack(spacing: Theme.Spacing.l) {
                 ProgressView(value: model.check.progress).tint(Theme.Colors.accent)
+                    .animation(Motion.calmLayout, value: model.check.progress)
                     .accessibilityLabel("Beep check progress")
                 Button {
+                    answers += 1
                     model.heardBeep()
                 } label: {
                     Text("I hear it")
@@ -137,7 +147,8 @@ struct HearingCheckStep: View {
                         .frame(maxWidth: .infinity, minHeight: Theme.Size.bigButton)
                         .background(Theme.Colors.accent, in: RoundedRectangle(cornerRadius: Theme.Radius.sheet))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.press)
+                .haptic(.answer, trigger: answers)
                 .disabled(!model.isListening)
                 .opacity(model.isListening ? 1 : 0.35)
 
@@ -165,6 +176,7 @@ struct SoundStyleStep: View {
     let model: CalibrationModel
     let finish: () -> Void
     @State private var selection: RingingType?
+    @Namespace private var ring
 
     private let styles: [(RingingType, String, String)] = [
         (.tone, "Clear Whistle or Ring", "tuningfork"),
@@ -188,9 +200,16 @@ struct SoundStyleStep: View {
                             Image(systemName: "speaker.wave.2").foregroundStyle(Theme.Colors.textTertiary)
                         }
                         .foregroundStyle(Theme.Colors.textPrimary)
-                        .card(selected: selection == style)
+                        .card()
+                        .overlay {
+                            if selection == style {
+                                RoundedRectangle(cornerRadius: Theme.Radius.card)
+                                    .strokeBorder(Theme.Colors.accent, lineWidth: Theme.Size.waveLine)
+                                    .matchedGeometryEffect(id: "ring", in: ring)
+                            }
+                        }
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.press)
                     .accessibilityAddTraits(selection == style ? .isSelected : [])
                 }
                 if let selection, selection.recommendsEarBalanced {
@@ -200,6 +219,7 @@ struct SoundStyleStep: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
+            .animation(Motion.snappyControl, value: selection)
         } actions: {
             if let selection, selection.recommendsEarBalanced {
                 Button("Use Ear-Balanced sounds") {
@@ -246,6 +266,7 @@ struct SoundStyleStep: View {
 
 struct CardsStep: View {
     let model: CalibrationModel
+    @Namespace private var ring
     private let columns = Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.s), count: 4)
 
     var body: some View {
@@ -283,6 +304,7 @@ struct CardsStep: View {
                 rateButton("Close", .close)
                 rateButton("Spot On", .spotOn)
             }
+            .haptic(.cardRate, trigger: model.ratings)
         }
     }
 
@@ -300,10 +322,18 @@ struct CardsStep: View {
                 .background(selected ? Theme.Colors.surfaceRaised : Theme.Colors.surface,
                             in: RoundedRectangle(cornerRadius: Theme.Radius.control))
                 .overlay(RoundedRectangle(cornerRadius: Theme.Radius.control)
-                    .strokeBorder(selected ? Theme.Colors.accent : Theme.Colors.stroke,
-                                  lineWidth: selected ? Theme.Size.waveLine : Theme.Size.hairline))
+                    .strokeBorder(Theme.Colors.stroke, lineWidth: Theme.Size.hairline))
+                .overlay {
+                    if selected {
+                        RoundedRectangle(cornerRadius: Theme.Radius.control)
+                            .strokeBorder(Theme.Colors.accent, lineWidth: Theme.Size.waveLine)
+                            .matchedGeometryEffect(id: "ring", in: ring)
+                    }
+                }
+                .contentTransition(.symbolEffect(.replace))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.press)
+        .animation(Motion.snappyControl, value: model.selectedCard)
         .accessibilityLabel("Sound card \(index + 1)")
         .accessibilityValue(rating.map(name) ?? "Not rated")
     }
@@ -379,7 +409,9 @@ struct BlendDial: View {
     let isPlaying: Bool
     let turn: @MainActor (Double) -> Void
     let toggle: @MainActor () -> Void
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var dragStart: (angle: Double, position: Double)?
+    @State private var passedStart = 0
 
     private let sweep = 270.0
 
@@ -401,14 +433,16 @@ struct BlendDial: View {
                 .frame(width: Theme.Spacing.l, height: Theme.Spacing.l)
                 .offset(y: -Theme.Size.dial / 2)
                 .rotationEffect(.degrees(position * sweep / 2))
+                .animation(Motion.respecting(reduceMotion, Motion.snappyControl), value: position)
             Button(action: toggle) {
                 Image(systemName: isPlaying ? "pause.fill" : "play.fill")
                     .font(Theme.Typography.hero)
                     .foregroundStyle(Theme.Colors.onAccent)
                     .frame(width: Theme.Size.play, height: Theme.Size.play)
+                    .contentTransition(.symbolEffect(.replace))
                     .background(Theme.Colors.accent, in: Circle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.press)
             .accessibilityLabel(isPlaying ? "Stop the note" : "Play the note")
             HStack {
                 Text("Lower")
@@ -440,6 +474,11 @@ struct BlendDial: View {
                 }
                 .onEnded { _ in dragStart = nil }
         )
+        .haptic(.dialTick, trigger: PitchDial.detent(position))
+        .haptic(.anchorSnap, trigger: passedStart)
+        .onChange(of: PitchDial.detent(position)) { old, new in
+            if (old < 0 && new >= 0) || (old > 0 && new <= 0) { passedStart += 1 }
+        }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Blend dial, lower to higher")
         .accessibilityAdjustableAction { direction in
@@ -468,8 +507,10 @@ struct DoubleCheckStep: View {
                         .foregroundStyle(model.chosen == frequency ? Theme.Colors.accent : Theme.Colors.textPrimary)
                         .frame(maxWidth: .infinity, minHeight: Theme.Size.thumbnail)
                         .card(selected: model.chosen == frequency)
+                        .contentTransition(.symbolEffect(.replace))
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.press)
+                    .animation(Motion.snappyControl, value: model.chosen)
                 }
             }
         } actions: {
@@ -483,6 +524,8 @@ struct DoubleCheckStep: View {
 
 struct RevealStep: View {
     @Environment(AppModel.self) private var app
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var carved = false
     let model: CalibrationModel
     let finish: () -> Void
     @State private var depth = 0.0
@@ -501,8 +544,14 @@ struct RevealStep: View {
         } actions: {
             Button("Start listening") { finish() }.buttonStyle(PrimaryButtonStyle())
         }
+        .haptic(.lockIn, trigger: carved)
         .task {
-            depth = 1
+            if reduceMotion {
+                depth = 1
+                carved = true
+            } else {
+                withAnimation(Motion.livingNotch) { depth = 1 } completion: { carved = true }
+            }
             app.soundID = SoundCatalog.defaultID
             await app.setPlaying(true)
         }

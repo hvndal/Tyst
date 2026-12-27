@@ -21,6 +21,7 @@ struct ReviewReminderCard: View {
             Theme.Colors.scrim.ignoresSafeArea().onTapGesture { close() }
             VStack(spacing: Theme.Spacing.m) {
                 Image(systemName: "heart.fill").font(Theme.Typography.hero).foregroundStyle(Theme.Colors.warm)
+                    .symbolEffect(.breathe, options: .nonRepeating)
                 Text("Enjoying Tyst?").font(Theme.Typography.title)
                 Text("A quick rating helps other people with ringing ears find it.")
                     .font(Theme.Typography.body)

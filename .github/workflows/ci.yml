@@ -36,10 +36,19 @@ jobs:
             -destination "id=$DEVICE" -derivedDataPath build > test.log 2>&1 \
             || { python3 Tools/annotate.py error "app tests" test.log; exit 1; }
           python3 Tools/annotate.py notice "app tests passed" test.log --summary
-      - name: Screenshots 1
-        run: bash Tools/screenshots.sh "$DEVICE" welcome home tools settings cutout
-      - name: Screenshots 2
-        run: bash Tools/screenshots.sh "$DEVICE" reset night paywall cards review
+      - name: Screenshots
+        run: |
+          bash Tools/screenshots.sh "$DEVICE" welcome home tools settings cutout reset night paywall cards review
+          python3 -m pip install --quiet --user --break-system-packages pillow
+          python3 Tools/sheet.py build
+      - name: Screenshot sheet 1
+        run: python3 Tools/sheet.py emit 0
+      - name: Screenshot sheet 2
+        run: python3 Tools/sheet.py emit 1
+      - name: Screenshot sheet 3
+        run: python3 Tools/sheet.py emit 2
+      - name: Screenshot sheet 4
+        run: python3 Tools/sheet.py emit 3
       - uses: actions/upload-artifact@v4
         if: always()
         with:

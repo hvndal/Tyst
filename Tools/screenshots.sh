@@ -11,9 +11,9 @@ for screen in "$@"; do
   xcrun simctl uninstall "$DEVICE" com.hvndal.tyst >/dev/null 2>&1 || true
   xcrun simctl install "$DEVICE" "$APP"
   xcrun simctl launch "$DEVICE" com.hvndal.tyst -tystDemo "$screen" >/dev/null
-  sleep 6
+  sleep 7
   xcrun simctl io "$DEVICE" screenshot "shots/$screen.png" >/dev/null 2>&1
-  sips --resampleWidth 430 -s format jpeg -s formatOptions 55 "shots/$screen.png" --out "shots/$screen.jpg" >/dev/null
-  if xcrun simctl spawn "$DEVICE" launchctl list 2>/dev/null | grep -q com.hvndal.tyst; then state=running; else state=CRASHED; fi
-  echo "::notice title=shot $screen $state::$(base64 -i "shots/$screen.jpg" | tr -d '\n')"
+  if ! xcrun simctl spawn "$DEVICE" launchctl list 2>/dev/null | grep -q com.hvndal.tyst; then
+    echo "::error title=crashed::the app was not running on $screen"
+  fi
 done

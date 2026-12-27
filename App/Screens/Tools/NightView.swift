@@ -15,6 +15,7 @@ struct NightView: View {
                 Spacer()
                 TimelineView(.everyMinute) { context in
                     Text(context.date, style: .time).font(Theme.Typography.numeral)
+                        .contentTransition(.numericText())
                 }
                 Text(app.sound.title).font(Theme.Typography.heading)
                 Button {
@@ -22,6 +23,7 @@ struct NightView: View {
                 } label: {
                     Image(systemName: app.isPlaying ? "pause.fill" : "play.fill")
                         .font(Theme.Typography.hero)
+                        .contentTransition(.symbolEffect(.replace))
                         .frame(width: Theme.Size.play * 1.3, height: Theme.Size.play * 1.3)
                         .overlay(Circle().strokeBorder(Theme.Colors.nightTextDim, lineWidth: Theme.Size.waveLine))
                 }
@@ -40,6 +42,8 @@ struct NightView: View {
             .foregroundStyle(Theme.Colors.nightText)
             .padding(Theme.Spacing.xl)
         }
+        .environment(\.hapticsEnabled, false)
+        .animation(Motion.fadeIn, value: fades)
         .statusBarHidden()
         .persistentSystemOverlays(.hidden)
         .onChange(of: fades) { schedule() }

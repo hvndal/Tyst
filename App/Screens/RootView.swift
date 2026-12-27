@@ -19,12 +19,13 @@ struct RootView: View {
             }
             if app.showsReviewReminder {
                 if ReviewReminder.usesCustomCard {
-                    ReviewReminderCard()
+                    ReviewReminderCard().transition(Motion.fastCrossfade)
                 } else {
                     SystemReviewRequest()
                 }
             }
         }
+        .animation(Motion.calmLayout, value: app.showsReviewReminder)
         .sheet(item: Binding(
             get: { app.sheet.flatMap { $0 == .night ? nil : $0 } },
             set: { app.sheet = $0 })

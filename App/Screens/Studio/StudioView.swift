@@ -8,6 +8,8 @@ struct StudioView: View {
     @Environment(AppModel.self) private var app
     @State private var filter: Filter = .all
     @State private var importing = false
+    @State private var hasAppeared = false
+    @Namespace private var pill
 
     enum Filter: Hashable {
         case all, favourites
@@ -30,15 +32,16 @@ struct StudioView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Spacing.l) {
                     header
-                    hero
-                    PlayerCard()
-                    library
-                    toggles
+                    hero.entrance(0, shown: hasAppeared)
+                    PlayerCard().entrance(1, shown: hasAppeared)
+                    library.entrance(2, shown: hasAppeared)
+                    toggles.entrance(2, shown: hasAppeared)
                 }
                 .padding(.horizontal, Theme.Spacing.m)
                 .padding(.bottom, Theme.Spacing.xl)
             }
         }
+        .onAppear { hasAppeared = true }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.mp3, .wav, .mpeg4Audio, UTType("org.xiph.flac") ?? .audio],
                       allowsMultipleSelection: true) { result in
             guard case .success(let urls) = result, !urls.isEmpty else { return }
@@ -86,7 +89,7 @@ struct StudioView: View {
             }
             .card()
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.press)
     }
 
     private var library: some View {
@@ -117,13 +120,23 @@ struct StudioView: View {
     }
 
     private func chip(_ title: String, _ value: Filter) -> some View {
-        Button(title) { filter = value }
-            .font(Theme.Typography.bodyStrong)
-            .foregroundStyle(filter == value ? Theme.Colors.onAccent : Theme.Colors.textSecondary)
-            .padding(.horizontal, Theme.Spacing.m)
-            .frame(minHeight: Theme.Size.tap)
-            .background(filter == value ? Theme.Colors.accent : Theme.Colors.surface, in: Capsule())
-            .accessibilityAddTraits(filter == value ? .isSelected : [])
+        Button {
+            withAnimation(Motion.snappyControl) { filter = value }
+        } label: {
+            Text(title)
+                .font(Theme.Typography.bodyStrong)
+                .foregroundStyle(filter == value ? Theme.Colors.onAccent : Theme.Colors.textSecondary)
+                .padding(.horizontal, Theme.Spacing.m)
+                .frame(minHeight: Theme.Size.tap)
+                .background {
+                    Capsule().fill(Theme.Colors.surface)
+                    if filter == value {
+                        Capsule().fill(Theme.Colors.accent).matchedGeometryEffect(id: "pill", in: pill)
+                    }
+                }
+        }
+        .buttonStyle(.press)
+        .accessibilityAddTraits(filter == value ? .isSelected : [])
     }
 
     private var toggles: some View {
@@ -161,7 +174,17 @@ struct PlayerCard: View {
             HStack(spacing: Theme.Spacing.m) {
                 SoundArtwork(sound: app.sound)
                     .frame(width: Theme.Size.play, height: Theme.Size.play)
+                    .overlay {
+                        if app.isPreparingMusic {
+                            ZStack {
+                                Theme.Colors.surfaceRaised
+                                MarkLoader().padding(Theme.Spacing.xs)
+                            }
+                            .transition(Motion.fastCrossfade)
+                        }
+                    }
                     .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.control))
+                    .animation(Motion.fadeIn, value: app.isPreparingMusic)
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
                     Text(app.sound.title).font(Theme.Typography.title).lineLimit(2)
                     Text(app.isPreparingMusic ? "Shaping your sound"
@@ -174,12 +197,13 @@ struct PlayerCard: View {
                     Task { await app.togglePlay() }
                 } label: {
                     Image(systemName: app.isPlaying ? "pause.fill" : "play.fill")
+                        .contentTransition(.symbolEffect(.replace))
                         .font(Theme.Typography.title)
                         .foregroundStyle(Theme.Colors.onAccent)
                         .frame(width: Theme.Size.play, height: Theme.Size.play)
                         .background(Theme.Colors.accent, in: Circle())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.press)
                 .accessibilityLabel(app.isPlaying ? "Pause" : "Play")
             }
             VStack(spacing: Theme.Spacing.xxs) {
@@ -214,6 +238,7 @@ struct PlayerCard: View {
         }
         .foregroundStyle(Theme.Colors.textPrimary)
         .card()
+        .animation(Motion.calmLayout, value: app.layers)
     }
 }
 
@@ -243,7 +268,7 @@ struct SoundTile: View {
                     .multilineTextAlignment(.center)
             }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.press)
         .contextMenu {
             Button(app.favorites.contains(sound.id) ? "Remove from Favourites" : "Add to Favourites",
                    systemImage: "heart") { app.toggleFavorite(sound.id) }

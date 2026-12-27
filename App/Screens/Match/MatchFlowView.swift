@@ -38,8 +38,14 @@ struct MatchFlowView: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .id(model.step)
+            .transition(Motion.fastCrossfade)
         }
-        .overlay { if model.paused != nil { PausedOverlay(model: model) } }
+        .animation(Motion.calmLayout, value: model.step)
+        .overlay {
+            if model.paused != nil { PausedOverlay(model: model).transition(Motion.fastCrossfade) }
+        }
+        .animation(Motion.fadeIn, value: model.paused)
     }
 
     private func header(_ model: CalibrationModel) -> some View {
@@ -58,6 +64,7 @@ struct MatchFlowView: View {
                     }
                 }
                 .frame(height: Theme.Spacing.xxs)
+                .animation(Motion.calmLayout, value: model.progress)
                 .accessibilityElement()
                 .accessibilityLabel("Sound match progress")
                 .accessibilityValue("\(Int(model.progress * 100)) percent")
@@ -82,6 +89,8 @@ struct StepLayout<Content: View, Actions: View>: View {
     @ViewBuilder var content: Content
     @ViewBuilder var actions: Actions
 
+    @State private var hasAppeared = false
+
     var body: some View {
         VStack(spacing: Theme.Spacing.m) {
             ScrollView {
@@ -90,19 +99,25 @@ struct StepLayout<Content: View, Actions: View>: View {
                         .font(Theme.Typography.hero)
                         .foregroundStyle(Theme.Colors.textPrimary)
                         .accessibilityAddTraits(.isHeader)
+                        .entrance(0, shown: hasAppeared)
                     if let detail {
                         Text(detail)
                             .font(Theme.Typography.body)
                             .foregroundStyle(Theme.Colors.textSecondary)
+                            .entrance(1, shown: hasAppeared)
                     }
-                    content
+                    // Content stays in this stack; the wrapper only staggers it.
+                    VStack(alignment: .leading, spacing: Theme.Spacing.m) { content }
+                        .entrance(2, shown: hasAppeared)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.top, Theme.Spacing.m)
             }
             .scrollBounceBehavior(.basedOnSize)
             VStack(spacing: Theme.Spacing.s) { actions }
+                .entrance(3, shown: hasAppeared)
         }
+        .onAppear { hasAppeared = true }
         .padding(.horizontal, Theme.Spacing.l)
         .padding(.bottom, Theme.Spacing.m)
     }
@@ -111,6 +126,7 @@ struct StepLayout<Content: View, Actions: View>: View {
 struct PausedOverlay: View {
     @Environment(AppModel.self) private var app
     let model: CalibrationModel
+    @State private var arrived = 0
 
     var body: some View {
         ZStack {
@@ -119,6 +135,7 @@ struct PausedOverlay: View {
                 Image(systemName: model.paused == .volumeMoved ? "speaker.wave.2" : "headphones")
                     .font(Theme.Typography.hero)
                     .foregroundStyle(Theme.Colors.caution)
+                    .symbolEffect(.pulse, options: .nonRepeating)
                 Text(model.paused == .volumeMoved ? "The volume moved" : "Headphones came out")
                     .font(Theme.Typography.title)
                 Text(model.paused == .volumeMoved
@@ -139,7 +156,10 @@ struct PausedOverlay: View {
             .padding(Theme.Spacing.l)
             .background(Theme.Colors.surface, in: RoundedRectangle(cornerRadius: Theme.Radius.sheet))
             .padding(Theme.Spacing.l)
+            .shake(trigger: model.paused == .volumeMoved ? arrived : 0)
         }
+        .onAppear { arrived += 1 }
+        .haptic(model.paused == .headphonesRemoved ? .unplugged : .volumeWarning, trigger: arrived)
         .accessibilityAddTraits(.isModal)
     }
 }

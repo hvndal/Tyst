@@ -54,6 +54,6 @@ struct ToolsView: View {
             }
             .card()
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.press)
     }
 }

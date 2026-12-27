@@ -64,6 +64,8 @@ struct PaywallView: View {
                 .font(Theme.Typography.caption)
                 .foregroundStyle(Theme.Colors.accent)
                 .monospacedDigit()
+                .contentTransition(.numericText(countsDown: true))
+                .animation(Motion.fadeIn, value: app.previewRemaining)
         } else {
             Button("Hear \(sound.title) again") { Task { await app.preview(sound) } }
                 .font(Theme.Typography.caption)
@@ -76,7 +78,10 @@ struct PaywallView: View {
             Button {
                 Task { await app.store.purchase(product) }
             } label: {
+                // One label that morphs; the capsule keeps its full width.
                 Text(buttonTitle(product))
+                    .contentTransition(.numericText())
+                    .animation(Motion.snappyControl, value: app.store.state)
             }
             .buttonStyle(PrimaryButtonStyle())
             .disabled(app.store.state == .working)
@@ -85,9 +90,11 @@ struct PaywallView: View {
                     .font(Theme.Typography.caption).foregroundStyle(Theme.Colors.caution)
             }
         } else {
-            Button("Store is loading") {}
-                .buttonStyle(SecondaryButtonStyle())
+            Button("Unlock for $7.99") {}
+                .buttonStyle(PrimaryButtonStyle())
                 .disabled(true)
+                .skeleton()
+                .accessibilityLabel("Store is loading")
                 .task { await app.store.load() }
         }
     }

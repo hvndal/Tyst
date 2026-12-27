@@ -17,7 +17,7 @@ public struct PrimaryButtonStyle: ButtonStyle {
             .foregroundStyle(Theme.Colors.onAccent)
             .frame(maxWidth: .infinity, minHeight: Theme.Size.button)
             .background(Theme.Colors.accent, in: Capsule())
-            .opacity(configuration.isPressed ? 0.8 : 1)
+            .pressEffect(configuration.isPressed)
     }
 }
 
@@ -30,7 +30,7 @@ public struct SecondaryButtonStyle: ButtonStyle {
             .frame(maxWidth: .infinity, minHeight: Theme.Size.button)
             .background(Theme.Colors.surfaceRaised, in: Capsule())
             .overlay(Capsule().strokeBorder(Theme.Colors.stroke, lineWidth: Theme.Size.hairline))
-            .opacity(configuration.isPressed ? 0.8 : 1)
+            .pressEffect(configuration.isPressed)
     }
 }
 

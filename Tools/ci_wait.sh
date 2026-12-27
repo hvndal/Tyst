@@ -7,6 +7,6 @@ for _ in $(seq 1 19); do
   sleep 30
 done
 echo "$r"
-gh api "repos/hvndal/Tyst/check-runs/${r##* }/annotations?per_page=60" \
-  --jq '.[] | select(.title|test("shot")|not) | select(.annotation_level!="notice" or (.title|test("passed"))) | "[\(.annotation_level)] \(.title)\n\(.message)"' \
+gh api "repos/hvndal/Tyst/check-runs/${r##* }/annotations?per_page=100" \
+  --jq '.[] | select(.title|test("^sheet")|not) | select(.annotation_level!="notice" or (.title|test("passed"))) | "[\(.annotation_level)] \(.title)\n\(.message)"' \
   | grep -v "Node.js 20" | cut -c1-240 | head -60
