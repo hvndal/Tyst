@@ -175,6 +175,7 @@ struct SoundStyleStep: View {
     @Environment(AppModel.self) private var app
     let model: CalibrationModel
     let finish: () -> Void
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var selection: RingingType?
     @Namespace private var ring
 
@@ -219,7 +220,7 @@ struct SoundStyleStep: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
-            .animation(Motion.snappyControl, value: selection)
+            .animation(reduceMotion ? nil : Motion.snappyControl, value: selection)
         } actions: {
             if let selection, selection.recommendsEarBalanced {
                 Button("Use Ear-Balanced sounds") {
@@ -265,6 +266,7 @@ struct SoundStyleStep: View {
 }
 
 struct CardsStep: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let model: CalibrationModel
     @Namespace private var ring
     private let columns = Array(repeating: GridItem(.flexible(), spacing: Theme.Spacing.s), count: 4)
@@ -333,7 +335,7 @@ struct CardsStep: View {
                 .contentTransition(.symbolEffect(.replace))
         }
         .buttonStyle(.press)
-        .animation(Motion.snappyControl, value: model.selectedCard)
+        .animation(reduceMotion ? nil : Motion.snappyControl, value: model.selectedCard)
         .accessibilityLabel("Sound card \(index + 1)")
         .accessibilityValue(rating.map(name) ?? "Not rated")
     }

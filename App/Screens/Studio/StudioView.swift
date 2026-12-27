@@ -6,6 +6,7 @@ import UniformTypeIdentifiers
 
 struct StudioView: View {
     @Environment(AppModel.self) private var app
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var filter: Filter = .all
     @State private var importing = false
     @State private var hasAppeared = false
@@ -121,7 +122,7 @@ struct StudioView: View {
 
     private func chip(_ title: String, _ value: Filter) -> some View {
         Button {
-            withAnimation(Motion.snappyControl) { filter = value }
+            withAnimation(reduceMotion ? nil : Motion.snappyControl) { filter = value }
         } label: {
             Text(title)
                 .font(Theme.Typography.bodyStrong)

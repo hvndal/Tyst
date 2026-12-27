@@ -39,7 +39,7 @@ by `python3 Tools/make_metadata.py`.
 ## In-app events (name 30 / short 50 / long 120)
 | Name | Short | Long | Link |
 |---|---|---|---|
-| New Year Quiet Week | Find your note and start the year calmer | Match your ringing in a minute, then try rain and nature sounds with that note gently carved out. | tyst://match |
+| New Year Quiet Week | Find your note and start the year calmer | Match your ringing in a few minutes, then try rain and nature sounds with that note carved out. | tyst://match |
 | Spring Rain Sounds | Six rains, shaped to your ears | Drizzle to downpour and rain on a tent, each with your own note carved out. Listen tonight. | tyst://play/tent |
 
 ## In-app promotion and reviews
