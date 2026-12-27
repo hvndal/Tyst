@@ -1,0 +1,9 @@
+.DS_Store
+.build/
+.swiftpm/
+DerivedData/
+build/
+xcuserdata/
+*.xcuserstate
+# Licensed Adobe Stock artwork: never commit (see docs/ASSETS.md)
+App/Resources/StockArt/*.jpg
