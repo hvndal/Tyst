@@ -1,0 +1,50 @@
+name: CI
+on:
+  push:
+    branches: ['claude/**', main]
+    paths-ignore: ['docs/**', '**.md', 'Store/**']
+  workflow_dispatch:
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: xcodebuild -version && swift --version
+      - name: Compliance lint
+        run: python3 Tools/lint.py > lint.log 2>&1 || { python3 Tools/annotate.py error "lint" lint.log; exit 1; }
+      - name: Core and DSP tests
+        run: swift test --package-path Packages > core.log 2>&1 || { python3 Tools/annotate.py error "core tests" core.log; exit 1; }
+      - name: Pick a simulator
+        run: echo "DEVICE=$(python3 Tools/pick_simulator.py)" >> "$GITHUB_ENV"
+      - name: Build app, widgets and tests
+        run: |
+          xcodebuild build-for-testing -project Tyst.xcodeproj -scheme Tyst \
+            -destination "id=$DEVICE" -derivedDataPath build > build.log 2>&1 \
+            || { python3 Tools/annotate.py error "build" build.log; exit 1; }
+          python3 Tools/annotate.py warning "build warnings" build.log --warnings
+      - name: App tests
+        run: |
+          xcodebuild test-without-building -project Tyst.xcodeproj -scheme Tyst \
+            -destination "id=$DEVICE" -derivedDataPath build > test.log 2>&1 \
+            || { python3 Tools/annotate.py error "app tests" test.log; exit 1; }
+          python3 Tools/annotate.py notice "app tests passed" test.log --summary
+      - name: Screenshots 1
+        run: bash Tools/screenshots.sh "$DEVICE" welcome home tools settings cutout
+      - name: Screenshots 2
+        run: bash Tools/screenshots.sh "$DEVICE" reset night paywall cards review
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots-and-logs
+          path: |
+            shots/*.png
+            *.log
+          if-no-files-found: ignore

@@ -1,0 +1,635 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+		263D9F5DBEA636D75E6AE2B4 = {
+			isa = PBXBuildFile;
+			productRef = 3B7D57904150D541872BB783;
+		};
+		28D8A0469382A6E0EA1B8064 = {
+			isa = PBXBuildFile;
+			fileRef = 2CA51E0C25F90CFC7732B6FD;
+			settings = {
+				ATTRIBUTES = (
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+		30132C5F15C996F32830E684 = {
+			isa = PBXBuildFile;
+			productRef = 041DF5AFBA27153F9E8A50E3;
+		};
+		490E03A1B8735F590B292A31 = {
+			isa = PBXBuildFile;
+			productRef = C971315737AF1EACCB517E5B;
+		};
+		63C49AB8913877AA9517371A = {
+			isa = PBXBuildFile;
+			productRef = B688A12FADC83421C56008F0;
+		};
+		6A5202714DCEFF9D0929EF7C = {
+			isa = PBXBuildFile;
+			productRef = CC9CB2F370A81746A9A4D55F;
+		};
+		6A5577C62A9D156B47650D27 = {
+			isa = PBXBuildFile;
+			productRef = 8B182F365FC6D8C59BDD1D72;
+		};
+		82D16E69C9594E647345FD35 = {
+			isa = PBXBuildFile;
+			productRef = 1D55A2E34D49F9B815A1C776;
+		};
+		A7BE5BEE250FB12C076624F9 = {
+			isa = PBXBuildFile;
+			productRef = EA61C22782DDD58816F7A3D4;
+		};
+		A8C2D7C3524234B636B9F62E = {
+			isa = PBXBuildFile;
+			productRef = AD30F26B9B4C06E1CB2BFF28;
+		};
+		5D8F3F71B941FCB1A50C1EF1 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98F54143AB4E86B28C3AFEE0;
+			proxyType = 1;
+			remoteGlobalIDString = 315F56044F7EC4EFF5967391;
+			remoteInfo = TystWidgetsExtension;
+		};
+		D868B0D2C3A34DDE082CBE9F = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98F54143AB4E86B28C3AFEE0;
+			proxyType = 1;
+			remoteGlobalIDString = B902F7C2327297FC583709E1;
+			remoteInfo = Tyst;
+		};
+		18808E2FD22E71E8A854B8AE = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				28D8A0469382A6E0EA1B8064,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2CA51E0C25F90CFC7732B6FD = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.app-extension";
+			includeInIndex = 0;
+			path = TystWidgetsExtension.appex;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		845F65209D19F1E91A3C573D = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = Tyst.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9FEED0499F36FF4A8531E2EC = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = TystTests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		34DA62C538E35D4BF49EC4E2 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = AppTests;
+			sourceTree = "<group>";
+		};
+		603CB48F0210D6699E5640CA = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Widgets;
+			sourceTree = "<group>";
+		};
+		7BCD181F98BC01BE0990310D = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = App;
+			sourceTree = "<group>";
+		};
+		7C36A5B9CA3396FB526AA4CA = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		7887C762E6D4E39E352F8922 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				30132C5F15C996F32830E684,
+				263D9F5DBEA636D75E6AE2B4,
+				6A5577C62A9D156B47650D27,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA7623B2B8A826750C027130 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				63C49AB8913877AA9517371A,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DB8BF58B205897CD1F523426 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6A5202714DCEFF9D0929EF7C,
+				82D16E69C9594E647345FD35,
+				A7BE5BEE250FB12C076624F9,
+				490E03A1B8735F590B292A31,
+				A8C2D7C3524234B636B9F62E,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		692092DE1C1C8624E142B71D = {
+			isa = PBXGroup;
+			children = (
+				845F65209D19F1E91A3C573D,
+				2CA51E0C25F90CFC7732B6FD,
+				9FEED0499F36FF4A8531E2EC,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AB48CFA305015276AB5620D4 = {
+			isa = PBXGroup;
+			children = (
+				7BCD181F98BC01BE0990310D,
+				7C36A5B9CA3396FB526AA4CA,
+				603CB48F0210D6699E5640CA,
+				34DA62C538E35D4BF49EC4E2,
+				692092DE1C1C8624E142B71D,
+			);
+			sourceTree = "<group>";
+		};
+		315F56044F7EC4EFF5967391 = {
+			isa = PBXNativeTarget;
+			name = TystWidgetsExtension;
+			productName = TystWidgetsExtension;
+			productReference = 2CA51E0C25F90CFC7732B6FD;
+			productType = "com.apple.product-type.app-extension";
+			buildPhases = (
+				7B65A3924F977B1EFA334C80,
+				CA7623B2B8A826750C027130,
+				469B1BB8793AFD56246CA778,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				603CB48F0210D6699E5640CA,
+				7C36A5B9CA3396FB526AA4CA,
+			);
+			packageProductDependencies = (
+				B688A12FADC83421C56008F0,
+			);
+			buildConfigurationList = 49B6E005980A0ECBC88D6B14;
+		};
+		6A1E24F1D627678E5C8106C0 = {
+			isa = PBXNativeTarget;
+			name = TystTests;
+			productName = TystTests;
+			productReference = 9FEED0499F36FF4A8531E2EC;
+			productType = "com.apple.product-type.bundle.unit-test";
+			buildPhases = (
+				58921CCCA7698AA2ABCE44D8,
+				7887C762E6D4E39E352F8922,
+				335E5C310021A3ADC4867D3C,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8321A39FCB17E89FB14FA5F5,
+			);
+			fileSystemSynchronizedGroups = (
+				34DA62C538E35D4BF49EC4E2,
+			);
+			packageProductDependencies = (
+				041DF5AFBA27153F9E8A50E3,
+				3B7D57904150D541872BB783,
+				8B182F365FC6D8C59BDD1D72,
+			);
+			buildConfigurationList = AC73CDC38EB2D5076B2245FE;
+		};
+		B902F7C2327297FC583709E1 = {
+			isa = PBXNativeTarget;
+			name = Tyst;
+			productName = Tyst;
+			productReference = 845F65209D19F1E91A3C573D;
+			productType = "com.apple.product-type.application";
+			buildPhases = (
+				28E30B7D232F9B4B78778CA2,
+				DB8BF58B205897CD1F523426,
+				3041AE76937E007EAD4D4CC7,
+				18808E2FD22E71E8A854B8AE,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DF5F471ADF80E9BED4D68A79,
+			);
+			fileSystemSynchronizedGroups = (
+				7BCD181F98BC01BE0990310D,
+				7C36A5B9CA3396FB526AA4CA,
+			);
+			packageProductDependencies = (
+				CC9CB2F370A81746A9A4D55F,
+				1D55A2E34D49F9B815A1C776,
+				EA61C22782DDD58816F7A3D4,
+				C971315737AF1EACCB517E5B,
+				AD30F26B9B4C06E1CB2BFF28,
+			);
+			buildConfigurationList = 1D5BE549778104DBF1E966E6;
+		};
+		98F54143AB4E86B28C3AFEE0 = {
+			isa = PBXProject;
+			buildConfigurationList = BD59A88C5EC2D65E34727A49;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = AB48CFA305015276AB5620D4;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				582681C2EAE02B3F3D399C0C,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 692092DE1C1C8624E142B71D;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B902F7C2327297FC583709E1,
+				315F56044F7EC4EFF5967391,
+				6A1E24F1D627678E5C8106C0,
+			);
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+			};
+		};
+		3041AE76937E007EAD4D4CC7 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		335E5C310021A3ADC4867D3C = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		469B1BB8793AFD56246CA778 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		28E30B7D232F9B4B78778CA2 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		58921CCCA7698AA2ABCE44D8 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7B65A3924F977B1EFA334C80 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8321A39FCB17E89FB14FA5F5 = {
+			isa = PBXTargetDependency;
+			target = B902F7C2327297FC583709E1;
+			targetProxy = D868B0D2C3A34DDE082CBE9F;
+		};
+		DF5F471ADF80E9BED4D68A79 = {
+			isa = PBXTargetDependency;
+			target = 315F56044F7EC4EFF5967391;
+			targetProxy = 5D8F3F71B941FCB1A50C1EF1;
+		};
+		1CEEFC37665B122BEC45C550 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.1;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hvndal.tyst.tests;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Tyst.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Tyst";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+			};
+		};
+		657EE81F72B04E344AD48704 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+			};
+		};
+		71265213AEA60F4DDDE8E586 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.1;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hvndal.tyst.tests;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Tyst.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Tyst";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				ONLY_ACTIVE_ARCH = YES;
+				ENABLE_TESTABILITY = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+			};
+		};
+		79E887E2CE90C5962FE423C9 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.1;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hvndal.tyst;
+				INFOPLIST_FILE = "Config/App-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Tyst;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/Tyst.entitlements;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				ONLY_ACTIVE_ARCH = YES;
+				ENABLE_TESTABILITY = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+			};
+		};
+		87B3B8E374F8524EA49ACD20 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.1;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hvndal.tyst.widgets;
+				INFOPLIST_FILE = "Config/Widgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Tyst;
+				CODE_SIGN_ENTITLEMENTS = Config/Widgets.entitlements;
+				SKIP_INSTALL = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				ONLY_ACTIVE_ARCH = YES;
+				ENABLE_TESTABILITY = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+			};
+		};
+		A00081F140AF3EF4697FAB53 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.1;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hvndal.tyst;
+				INFOPLIST_FILE = "Config/App-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Tyst;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/Tyst.entitlements;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+			};
+		};
+		AA45CF0082C822F46E1F835F = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+			};
+		};
+		D034A4E9B1E3FEF0614C07A4 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.1;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hvndal.tyst.widgets;
+				INFOPLIST_FILE = "Config/Widgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Tyst;
+				CODE_SIGN_ENTITLEMENTS = Config/Widgets.entitlements;
+				SKIP_INSTALL = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+			};
+		};
+		1D5BE549778104DBF1E966E6 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				79E887E2CE90C5962FE423C9,
+				A00081F140AF3EF4697FAB53,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		49B6E005980A0ECBC88D6B14 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				87B3B8E374F8524EA49ACD20,
+				D034A4E9B1E3FEF0614C07A4,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AC73CDC38EB2D5076B2245FE = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				71265213AEA60F4DDDE8E586,
+				1CEEFC37665B122BEC45C550,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BD59A88C5EC2D65E34727A49 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				657EE81F72B04E344AD48704,
+				AA45CF0082C822F46E1F835F,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		582681C2EAE02B3F3D399C0C = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages;
+		};
+		041DF5AFBA27153F9E8A50E3 = {
+			isa = XCSwiftPackageProductDependency;
+			package = 582681C2EAE02B3F3D399C0C;
+			productName = TystCore;
+		};
+		1D55A2E34D49F9B815A1C776 = {
+			isa = XCSwiftPackageProductDependency;
+			package = 582681C2EAE02B3F3D399C0C;
+			productName = TystDesign;
+		};
+		3B7D57904150D541872BB783 = {
+			isa = XCSwiftPackageProductDependency;
+			package = 582681C2EAE02B3F3D399C0C;
+			productName = TystAudio;
+		};
+		8B182F365FC6D8C59BDD1D72 = {
+			isa = XCSwiftPackageProductDependency;
+			package = 582681C2EAE02B3F3D399C0C;
+			productName = TystDSP;
+		};
+		AD30F26B9B4C06E1CB2BFF28 = {
+			isa = XCSwiftPackageProductDependency;
+			package = 582681C2EAE02B3F3D399C0C;
+			productName = TystStore;
+		};
+		B688A12FADC83421C56008F0 = {
+			isa = XCSwiftPackageProductDependency;
+			package = 582681C2EAE02B3F3D399C0C;
+			productName = TystDesign;
+		};
+		C971315737AF1EACCB517E5B = {
+			isa = XCSwiftPackageProductDependency;
+			package = 582681C2EAE02B3F3D399C0C;
+			productName = TystHealth;
+		};
+		CC9CB2F370A81746A9A4D55F = {
+			isa = XCSwiftPackageProductDependency;
+			package = 582681C2EAE02B3F3D399C0C;
+			productName = TystCore;
+		};
+		EA61C22782DDD58816F7A3D4 = {
+			isa = XCSwiftPackageProductDependency;
+			package = 582681C2EAE02B3F3D399C0C;
+			productName = TystAudio;
+		};
+	};
+	rootObject = 98F54143AB4E86B28C3AFEE0;
+}

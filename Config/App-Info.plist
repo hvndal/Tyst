@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>UIAppFonts</key>
+	<array><string>SourceSerif4-Regular.ttf</string><string>SourceSerif4-SemiBold.ttf</string></array>
+	<key>UIBackgroundModes</key><array><string>audio</string></array>
+	<key>NSSupportsLiveActivities</key><true/>
+	<key>NSHealthShareUsageDescription</key>
+	<string>Tyst reads your hearing chart, if you have one, to shape sounds for your ears. It never leaves this iPhone and nothing is written to Health.</string>
+	<key>ITSAppUsesNonExemptEncryption</key><false/>
+	<key>UILaunchScreen</key><dict><key>UIColorName</key><string>LaunchBackground</string></dict>
+	<key>CFBundleURLTypes</key>
+	<array><dict>
+		<key>CFBundleURLName</key><string>com.hvndal.tyst</string>
+		<key>CFBundleURLSchemes</key><array><string>tyst</string></array>
+	</dict></array>
+</dict>
+</plist>
