@@ -10,6 +10,6 @@ echo "$runs"
 while read -r id _ _ name; do
   echo "== $name"
   gh api "repos/hvndal/Tyst/check-runs/$id/annotations?per_page=100" </dev/null \
-    --jq '.[] | select(.title|test("^sheet")|not) | select(.annotation_level!="notice" or (.title|test("passed"))) | "[\(.annotation_level)] \(.title)\n\(.message)"' \
+    --jq '.[] | select(.title|test("^sheet")|not) | select(.annotation_level!="notice" or (.title|test("passed"))) | select(.message|length>0) | "[\(.annotation_level)] \(.title)\n\(.message)"' \
     | grep -v "Node.js 20" | cut -c1-240 | head -40
 done <<<"$runs"

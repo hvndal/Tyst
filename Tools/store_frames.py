@@ -36,6 +36,19 @@ def wrap(draw, text, font, width, by_character):
             lines.append(unit)
     return lines
 
+def balance(draw, text, font, width):
+    """Japanese has no spaces: break after a particle, as evenly as possible."""
+    if draw.textlength(text, font=font) <= width:
+        return [text]
+    fits = [i for i in range(1, len(text))
+            if draw.textlength(text[:i], font=font) <= width and draw.textlength(text[i:], font=font) <= width]
+    if not fits:
+        return wrap(draw, text, font, width, True)
+    fits = [i for i in fits if text[i] not in "、。"] or fits
+    natural = [i for i in fits if text[i - 1] in "、。のにをはたてで"]
+    cut = min(natural or fits, key=lambda i: abs(len(text) - 2 * i))
+    return [text[:cut], text[cut:]]
+
 def frame(shot, caption, language):
     from PIL import Image, ImageDraw
     canvas = Image.new("RGB", SIZE, BACKGROUND)
@@ -43,7 +56,10 @@ def frame(shot, caption, language):
     size = 104
     while True:
         font = font_for(language, size)
-        lines = wrap(draw, caption, font, SIZE[0] - 160, language == "ja")
+        if language == "ja":
+            lines = balance(draw, caption, font, SIZE[0] - 160)
+        else:
+            lines = wrap(draw, caption, font, SIZE[0] - 160, False)
         if len(lines) <= 2 or size <= 64:
             break
         size -= 8

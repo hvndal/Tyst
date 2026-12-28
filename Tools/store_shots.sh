@@ -10,8 +10,7 @@ python3 Tools/store_frames.py --list "$@" | while read -r locale language region
   for screen in $screens; do
     xcrun simctl launch --terminate-running-process "$DEVICE" com.hvndal.tyst \
       -AppleLanguages "($language)" -AppleLocale "$region" -tystDemo "$screen" </dev/null >/dev/null
-    sleep 4
-    xcrun simctl io "$DEVICE" screenshot "shots/store-raw/$locale/$screen.png" </dev/null >/dev/null 2>&1
+    python3 Tools/capture.py "$DEVICE" "shots/store-raw/$locale/$screen.png" </dev/null
     if ! xcrun simctl spawn "$DEVICE" launchctl list </dev/null 2>/dev/null | grep -q com.hvndal.tyst; then
       python3 Tools/crash.py "crashed on $screen in $language" </dev/null
     fi

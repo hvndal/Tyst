@@ -89,6 +89,18 @@ jobs:
           xcrun simctl status_bar "$DEVICE" override --time 9:41 --batteryLevel 100 >/dev/null 2>&1 || true
           bash Tools/store_shots.sh "$DEVICE" ${{ matrix.locales }}
           python3 Tools/store_frames.py ${{ matrix.locales }}
+      - name: Launch the Cutout screen repeatedly
+        if: matrix.group == 4
+        run: |
+          for i in $(seq 1 15); do
+            xcrun simctl launch --terminate-running-process "$DEVICE" com.hvndal.tyst -tystDemo cutout >/dev/null
+            sleep 8
+            if ! xcrun simctl spawn "$DEVICE" launchctl list 2>/dev/null | grep -q com.hvndal.tyst; then
+              python3 Tools/crash.py "cutout launch $i"
+              exit 1
+            fi
+          done
+          echo "::notice title=cutout passed::15 launches, still running after each"
       - name: Layout sample
         run: |
           # One framed picture and a few raw screens per language in the group.
