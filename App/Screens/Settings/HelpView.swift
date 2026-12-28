@@ -2,7 +2,8 @@ import SwiftUI
 import TystDesign
 
 /// Local only. Numbers were checked against each organisation's own site on
-/// 2026-12-27; re-check them before every release.
+/// 2026-12-27 (PT, IT, MX, JP and KR on 2026-12-28, some against a government
+/// page); re-check them before every release.
 struct CrisisLine {
     let region: String
     let name: String
@@ -22,6 +23,11 @@ struct CrisisLine {
         .init(region: "SE", name: "Mind Självmordslinjen", number: "90101"),
         .init(region: "NO", name: "Mental Helse", number: "116 123"),
         .init(region: "BR", name: "CVV", number: "188"),
+        .init(region: "PT", name: "Linha Nacional de Prevenção do Suicídio", number: "1411"),
+        .init(region: "IT", name: "Telefono Amico Italia", number: "02 2327 2327"),
+        .init(region: "MX", name: "Línea de la Vida", number: "800 911 2000"),
+        .init(region: "JP", name: "よりそいホットライン", number: "0120-279-338"),
+        .init(region: "KR", name: "자살예방상담전화", number: "109"),
     ]
 }
 
@@ -74,9 +80,11 @@ struct SupportSheet: View {
                 } else {
                     Section("Near you") {
                         ForEach(lines, id: \.name) { line in
-                            Button("\(line.name) · \(line.number)") {
+                            Button {
                                 let digits = line.number.filter(\.isNumber)
                                 if let url = URL(string: "tel:\(digits)") { openURL(url) }
+                            } label: {
+                                Text(verbatim: "\(line.name) · \(line.number)")
                             }
                         }
                     }

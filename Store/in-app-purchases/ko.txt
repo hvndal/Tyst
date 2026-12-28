@@ -1,0 +1,4 @@
+com.hvndal.tyst.pro | Tyst Pro | 모든 소리, 믹스, 내 음악
+com.hvndal.tyst.tip.small | 작은 팁 | 작은 감사 인사
+com.hvndal.tyst.tip.medium | 다정한 팁 | 따뜻한 감사 인사
+com.hvndal.tyst.tip.large | 넉넉한 팁 | 큰 감사 인사

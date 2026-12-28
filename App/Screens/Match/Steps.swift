@@ -56,8 +56,11 @@ struct HeadphonesStep: View {
         StepLayout(title: "Put your headphones in",
                    detail: "Somewhere quiet is best. Set the volume to the halfway mark and leave it there.") {
             VStack(alignment: .leading, spacing: Theme.Spacing.m) {
-                Label(app.route.isHeadphones ? app.route.name : "No headphones yet",
-                      systemImage: app.route.isHeadphones ? "checkmark.circle.fill" : "headphones")
+                Label {
+                    if app.route.isHeadphones { Text(app.route.name) } else { Text("No headphones yet") }
+                } icon: {
+                    Image(systemName: app.route.isHeadphones ? "checkmark.circle.fill" : "headphones")
+                }
                     .foregroundStyle(app.route.isHeadphones ? Theme.Colors.accent : Theme.Colors.textSecondary)
                 VolumeSlider(tint: Theme.Colors.accent, mark: Theme.Colors.warm)
                 if spatial {
@@ -107,7 +110,7 @@ struct HeadphonesStep: View {
         model.beep(1000, level: -35, ear: next, pulses: 2, length: 250)
     }
 
-    private func answer(_ title: String, _ ear: Ear, done: Bool) -> some View {
+    private func answer(_ title: LocalizedStringKey, _ ear: Ear, done: Bool) -> some View {
         Button {
             guard let side else { return }
             if side == ear {
@@ -179,7 +182,7 @@ struct SoundStyleStep: View {
     @State private var selection: RingingType?
     @Namespace private var ring
 
-    private let styles: [(RingingType, String, String)] = [
+    private let styles: [(RingingType, LocalizedStringKey, String)] = [
         (.tone, "Clear Whistle or Ring", "tuningfork"),
         (.hiss, "Soft Hiss or Static", "aqi.medium"),
         (.buzz, "Buzz or Crickets", "ant"),
@@ -303,7 +306,7 @@ struct CardsStep: View {
             }
             HStack(spacing: Theme.Spacing.s) {
                 rateButton("Nope", .nope)
-                rateButton("Close", .close)
+                rateButton("rating.close", .close)
                 rateButton("Spot On", .spotOn)
             }
             .haptic(.cardRate, trigger: model.ratings)
@@ -349,15 +352,15 @@ struct CardsStep: View {
         }
     }
 
-    private func name(_ rating: Rating) -> String {
+    private func name(_ rating: Rating) -> LocalizedStringKey {
         switch rating {
         case .nope: "Nope"
-        case .close: "Close"
+        case .close: "rating.close"
         case .spotOn: "Spot On"
         }
     }
 
-    private func rateButton(_ title: String, _ rating: Rating) -> some View {
+    private func rateButton(_ title: LocalizedStringKey, _ rating: Rating) -> some View {
         Button(title) { model.rate(rating) }
             .buttonStyle(SecondaryButtonStyle())
             .disabled(model.selectedCard == nil || model.needsBreather)
@@ -367,8 +370,8 @@ struct CardsStep: View {
 struct DialStep: View {
     let model: CalibrationModel
 
-    private var title: String { model.mode == .loudness ? "Match the loudness" : "Slide until it blends" }
-    private var detail: String {
+    private var title: LocalizedStringKey { model.mode == .loudness ? "Match the loudness" : "Slide until it blends" }
+    private var detail: LocalizedStringKey {
         model.mode == .loudness
             ? "Play your note, then nudge it until it is as loud as your ringing."
             : "Play the note, then turn the dial until it melts into your ringing."
@@ -491,6 +494,7 @@ struct BlendDial: View {
 }
 
 struct DoubleCheckStep: View {
+    private static var ordinals: [LocalizedStringKey] { ["First", "Second", "Third"] }
     let model: CalibrationModel
 
     var body: some View {
@@ -504,7 +508,7 @@ struct DoubleCheckStep: View {
                         VStack(spacing: Theme.Spacing.s) {
                             Image(systemName: model.chosen == frequency ? "checkmark.circle.fill" : "speaker.wave.2")
                                 .font(Theme.Typography.title)
-                            Text(["First", "Second", "Third"][min(index, 2)]).font(Theme.Typography.caption)
+                            Text(Self.ordinals[min(index, 2)]).font(Theme.Typography.caption)
                         }
                         .foregroundStyle(model.chosen == frequency ? Theme.Colors.accent : Theme.Colors.textPrimary)
                         .frame(maxWidth: .infinity, minHeight: Theme.Size.thumbnail)

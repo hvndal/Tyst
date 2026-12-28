@@ -58,3 +58,43 @@ jobs:
             shots/*.png
             *.log
           if-no-files-found: ignore
+
+  # Every store language: screenshots, captioned frames, and a layout sample.
+  store-screenshots:
+    runs-on: macos-26-intel
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick a simulator
+        run: echo "DEVICE=$(python3 Tools/pick_simulator.py)" >> "$GITHUB_ENV"
+      - name: Build the app
+        run: |
+          xcodebuild build -project Tyst.xcodeproj -scheme Tyst \
+            -destination "id=$DEVICE" -derivedDataPath build > build.log 2>&1 \
+            || { python3 Tools/annotate.py error "store build" build.log; exit 1; }
+      - name: Capture and frame
+        run: |
+          python3 -m pip install --quiet --user --break-system-packages pillow
+          xcrun simctl boot "$DEVICE" 2>/dev/null || true
+          xcrun simctl bootstatus "$DEVICE" -b >/dev/null
+          xcrun simctl status_bar "$DEVICE" override --time 9:41 --batteryLevel 100 >/dev/null 2>&1 || true
+          bash Tools/store_shots.sh "$DEVICE"
+          python3 Tools/store_frames.py
+          python3 Tools/sheet.py build shots/store/ja/default/1.png shots/store/ko/default/2.png \
+            shots/store-raw/de-DE/welcome.png shots/store-raw/de-DE/home.png shots/store-raw/de-DE/cards.png \
+            shots/store-raw/de-DE/tools.png shots/store-raw/fr-FR/cards.png shots/store-raw/es-MX/welcome.png \
+            shots/store-raw/ja/welcome.png shots/store-raw/ja/tools.png
+      - name: Language sheet 1
+        run: python3 Tools/sheet.py emit 0
+      - name: Language sheet 2
+        run: python3 Tools/sheet.py emit 1
+      - name: Language sheet 3
+        run: python3 Tools/sheet.py emit 2
+      - name: Language sheet 4
+        run: python3 Tools/sheet.py emit 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: store-screenshots
+          path: shots/store/**/*.png
+          if-no-files-found: ignore

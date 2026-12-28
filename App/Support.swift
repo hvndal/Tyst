@@ -10,6 +10,15 @@ enum AppInfo {
     static var feedbackURL: URL { URL(string: "mailto:\(supportEmail)?subject=Tyst%20feedback")! }
 }
 
+extension Sound {
+    /// Catalogue titles double as the keys of the string table.
+    var localizedTitle: String { String(localized: String.LocalizationValue(title)) }
+}
+
+extension SoundCategory {
+    var titleKey: LocalizedStringKey { LocalizedStringKey(title) }
+}
+
 /// Songs you add are copied into the app so they stay available offline.
 enum MusicFolder {
     static var url: URL { URL.applicationSupportDirectory.appendingPathComponent("MyMusic", isDirectory: true) }

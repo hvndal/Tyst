@@ -1,1 +1,1 @@
-tinnitus,ouvido,apito,ruído,branco,dormir,relaxar,natureza,música,concentração,noite
+tinnitus,branco,natureza,ouvido,apito,dormir,noite,relaxar,foco,estudo,música

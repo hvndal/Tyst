@@ -1,0 +1,4 @@
+com.hvndal.tyst.pro | Tyst Pro | Todos los sonidos, mezclas y tu música
+com.hvndal.tyst.tip.small | Propina pequeña | Un pequeño gracias
+com.hvndal.tyst.tip.medium | Propina amable | Un amable gracias
+com.hvndal.tyst.tip.large | Propina generosa | Un generoso gracias

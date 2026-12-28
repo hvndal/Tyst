@@ -1,0 +1,4 @@
+com.hvndal.tyst.pro | Tyst Pro | Alle geluiden, mixen en je eigen muziek
+com.hvndal.tyst.tip.small | Kleine fooi | Een klein bedankje
+com.hvndal.tyst.tip.medium | Lieve fooi | Een hartelijk bedankje
+com.hvndal.tyst.tip.large | Royale fooi | Een groot bedankje

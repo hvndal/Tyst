@@ -60,14 +60,14 @@ struct PaywallView: View {
 
     @ViewBuilder private var previewLine: some View {
         if app.previewRemaining > 0 {
-            Label("\(sound.title), shaped to you · \(app.previewRemaining)s", systemImage: "waveform")
+            Label("\(sound.localizedTitle), shaped to you · \(app.previewRemaining)s", systemImage: "waveform")
                 .font(Theme.Typography.caption)
                 .foregroundStyle(Theme.Colors.accent)
                 .monospacedDigit()
                 .contentTransition(.numericText(countsDown: true))
                 .animation(Motion.fadeIn, value: app.previewRemaining)
         } else {
-            Button("Hear \(sound.title) again") { Task { await app.preview(sound) } }
+            Button("Hear \(sound.localizedTitle) again") { Task { await app.preview(sound) } }
                 .font(Theme.Typography.caption)
                 .frame(minHeight: Theme.Size.tap)
         }
@@ -90,7 +90,7 @@ struct PaywallView: View {
                     .font(Theme.Typography.caption).foregroundStyle(Theme.Colors.caution)
             }
         } else {
-            Button("Unlock for $7.99") {}
+            Button("Unlock") {}
                 .buttonStyle(PrimaryButtonStyle())
                 .disabled(true)
                 .skeleton()
@@ -99,7 +99,7 @@ struct PaywallView: View {
         }
     }
 
-    private func buttonTitle(_ product: Product) -> String {
+    private func buttonTitle(_ product: Product) -> LocalizedStringKey {
         switch app.store.state {
         case .working: "Preparing"
         case .unlocked: "Unlocked"
@@ -108,7 +108,7 @@ struct PaywallView: View {
         }
     }
 
-    private func benefit(_ text: String, _ symbol: String) -> some View {
+    private func benefit(_ text: LocalizedStringKey, _ symbol: String) -> some View {
         Label(text, systemImage: symbol).font(Theme.Typography.body)
     }
 }

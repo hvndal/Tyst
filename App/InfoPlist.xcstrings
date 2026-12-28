@@ -1,0 +1,107 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSHealthShareUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tyst liest Ihr Hördiagramm, falls vorhanden, um Klänge auf Ihre Ohren abzustimmen. Es verlässt dieses iPhone nie und in Health wird nichts geschrieben."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tyst reads your hearing chart, if you have one, to shape sounds for your ears. It never leaves this iPhone and nothing is written to Health."
+          }
+        },
+        "en-AU": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tyst reads your hearing chart, if you have one, to shape sounds for your ears. It never leaves this iPhone and nothing is written to Health."
+          }
+        },
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tyst reads your hearing chart, if you have one, to shape sounds for your ears. It never leaves this iPhone and nothing is written to Health."
+          }
+        },
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tyst reads your hearing chart, if you have one, to shape sounds for your ears. It never leaves this iPhone and nothing is written to Health."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tyst lee tu gráfico auditivo, si tienes uno, para adaptar los sonidos a tus oídos. Nunca sale de este iPhone y no se escribe nada en Salud."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tyst lee tu gráfico auditivo, si tienes uno, para adaptar los sonidos a tus oídos. Nunca sale de este iPhone y no se escribe nada en Salud."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tyst lit votre graphique d’audition, si vous en avez un, pour adapter les sons à vos oreilles. Il ne quitte jamais cet iPhone et rien n’est écrit dans Santé."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tyst lit votre graphique d’audition, si vous en avez un, pour adapter les sons à vos oreilles. Il ne quitte jamais cet iPhone et rien n’est écrit dans Santé."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tyst legge il tuo grafico dell’udito, se presente, per adattare i suoni alle tue orecchie. Non lascia mai questo iPhone e in Salute non viene scritto nulla."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tystは、聴力のグラフがある場合に読み取り、耳に合わせて音を調整します。データがこのiPhoneの外に出ることはなく、ヘルスケアには何も書き込みません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tyst는 청력 차트가 있으면 읽어 귀에 맞게 소리를 조정합니다. 데이터는 이 iPhone을 벗어나지 않으며 건강 앱에는 아무것도 기록하지 않습니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tyst leest je gehoorgrafiek, als je die hebt, om geluiden op je oren af te stemmen. Die verlaat deze iPhone nooit en er wordt niets in Gezondheid geschreven."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Tyst lê seu gráfico de audição, se houver, para ajustar os sons aos seus ouvidos. Ele nunca sai deste iPhone e nada é gravado no app Saúde."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Tyst lê o seu gráfico de audição, se existir, para ajustar os sons aos seus ouvidos. Nunca sai deste iPhone e nada é escrito na app Saúde."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tyst läser ditt hörseldiagram, om du har ett, för att anpassa ljuden till dina öron. Det lämnar aldrig den här iPhonen och inget skrivs till Hälsa."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

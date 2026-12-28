@@ -1,0 +1,4 @@
+com.hvndal.tyst.pro | Tyst Pro | All sounds, mixing and your own music
+com.hvndal.tyst.tip.small | Small tip | A small thank you
+com.hvndal.tyst.tip.medium | Kind tip | A kind thank you
+com.hvndal.tyst.tip.large | Generous tip | A generous thank you

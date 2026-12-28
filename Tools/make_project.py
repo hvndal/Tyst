@@ -123,7 +123,8 @@ products = add("group.products", isa="PBXGroup", children=[app_product, widget_p
 main_group = add("group.main", isa="PBXGroup", children=list(folders.values()) + [products], sourceTree="<group>")
 
 add("project", isa="PBXProject", buildConfigurationList=configs("project", {"ALWAYS_SEARCH_USER_PATHS": "NO"}),
-    compatibilityVersion="Xcode 15.0", developmentRegion="en", hasScannedForEncodings="0", knownRegions=["en", "Base"],
+    compatibilityVersion="Xcode 15.0", developmentRegion="en", hasScannedForEncodings="0", knownRegions=["en", "Base", "en-GB", "en-CA", "en-AU", "es", "es-419", "fr", "fr-CA", "de", "it", "nl", "sv",
+                  "pt-BR", "pt-PT", "ja", "ko"],
     mainGroup=main_group, minimizedProjectReferenceProxies="1", packageReferences=[package], preferredProjectObjectVersion="77",
     productRefGroup=products, projectDirPath="", projectRoot="", targets=[app, widgets, tests],
     attributes={"BuildIndependentTargetsInParallel": "1", "LastSwiftUpdateCheck": "2600", "LastUpgradeCheck": "2600"})

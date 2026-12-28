@@ -84,8 +84,8 @@ struct MatchFlowView: View {
 
 /// Title, plain-English explanation, content and the buttons pinned below.
 struct StepLayout<Content: View, Actions: View>: View {
-    let title: String
-    var detail: String?
+    let title: LocalizedStringKey
+    var detail: LocalizedStringKey?
     @ViewBuilder var content: Content
     @ViewBuilder var actions: Actions
 

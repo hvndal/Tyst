@@ -1,0 +1,4 @@
+com.hvndal.tyst.pro | Tyst Pro | Alla ljud, mixar och din egen musik
+com.hvndal.tyst.tip.small | Liten dricks | Ett litet tack
+com.hvndal.tyst.tip.medium | Snäll dricks | Ett varmt tack
+com.hvndal.tyst.tip.large | Generös dricks | Ett stort tack

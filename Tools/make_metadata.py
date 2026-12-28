@@ -1,62 +1,89 @@
 #!/usr/bin/env python3
-"""Writes Store/metadata/<locale>/{name,subtitle,keywords}.txt and checks the
-playbook rules: 30 / 30 / 100 characters, no spaces after commas, no word
-repeated across the three fields. Keywords are DRAFTS until validated in an
-App Store keyword tool."""
-import pathlib, re, sys, unicodedata
+"""Writes Store/ from Tools/store_copy.py and checks Apple's limits: name and
+subtitle 30 characters, keywords 100 BYTES, promotional text 170, description
+4000, in-app purchase name 30 and description 45."""
+import pathlib, re, shutil, sys, unicodedata
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from store_copy import LOCALES, PAGES  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-L = {
- "en-US": ("Tinnitus Sounds: Tyst", "Ringing ears relax with rain", "ear,white,noise,sleep,notched,music,calm,buzz,hissing,focus,nature,pink,brown,soundscape,night"),
- "en-GB": ("Tinnitus Calm Sounds: Tyst", "Notched rain for ringing ears", "noise,white,brown,sleep,buzzing,hiss,whistling,relaxation,quiet,ocean,fan,study,soothing,green"),
- "en-CA": ("Tinnitus Sounds: Tyst", "Calm audio for ringing ears", "rain,white,noise,sleep,notched,ocean,buzz,hiss,nature,fan,brown,focus,night,relaxing"),
- "en-AU": ("Tinnitus Sounds: Tyst", "Rain and noise for ear ringing", "white,brown,pink,sleep,notch,buzz,hiss,calm,nature,ocean,study,quiet,soothing,fan,cricket"),
- "es-MX": ("Acúfenos: Sonidos Tyst", "Lluvia para oídos que zumban", "tinnitus,pitido,ruido,blanco,marrón,dormir,relajar,calma,naturaleza,zumbido,música,noche"),
- "es-ES": ("Acúfenos: Sonidos Tyst", "Calma para el pitido de oídos", "tinnitus,zumbido,ruido,blanco,rosa,dormir,lluvia,relajación,naturaleza,concentración,mar"),
- "fr-FR": ("Acouphènes : Sons Tyst", "Pluie douce, oreilles au calme", "tinnitus,sifflement,bourdonnement,bruit,blanc,rose,sommeil,détente,nature,musique,nuit"),
- "fr-CA": ("Acouphènes : Sons Tyst", "Calme pour oreilles sifflantes", "tinnitus,bourdonnement,bruit,blanc,brun,dormir,pluie,détente,nature,relaxation,soir"),
- "pt-BR": ("Zumbido no Ouvido: Tyst", "Sons calmos de chuva e ruído", "tinnitus,acufeno,apito,branco,marrom,dormir,relaxar,natureza,música,foco,noite,mar"),
- "pt-PT": ("Acufenos: Sons Tyst", "Chuva calma para zumbidos", "tinnitus,ouvido,apito,ruído,branco,dormir,relaxar,natureza,música,concentração,noite"),
- "de-DE": ("Tinnitus Klänge: Tyst", "Regen & Rauschen bei Ohrton", "ohrgeräusche,pfeifen,summen,weißes,rauschen,einschlafen,entspannung,natur,ruhe,musik"),
- "nl-NL": ("Tinnitus Geluiden: Tyst", "Rust bij piepende oren", "oorsuizen,ruis,witte,slapen,regen,ontspannen,natuur,muziek,fluittoon,brom,nacht"),
- "sv":    ("Tinnitus Ljud: Tyst", "Lugn för ringande öron", "öronsus,brus,vitt,sömn,regn,avslappning,natur,musik,pip,susande,natt,fokus"),
- "no":    ("Tinnitus Lyder: Tyst", "Ro for ringende ører", "øresus,støy,hvit,søvn,regn,avslapning,natur,musikk,piping,sus,natt,fokus"),
- "da":    ("Tinnitus Lyde: Tyst", "Ro til ringende ører", "susen,støj,hvid,søvn,regn,afslapning,natur,musik,hyletone,nat,fokus"),
- "fi":    ("Tinnitus Äänet: Tyst", "Rauhaa soiviin korviin", "korvien,suhina,kohina,uni,sade,rentoutus,luonto,musiikki,vinkuna,yö,keskittyminen"),
- "pl":    ("Szumy Uszne: Tyst", "Spokój dla dzwoniących uszu", "tinnitus,szum,biały,sen,deszcz,relaks,natura,muzyka,piski,noc,skupienie"),
- "ja":    ("耳鳴りサウンド: Tyst", "雨と自然音で耳を休める", "耳鳴,ホワイトノイズ,睡眠,リラックス,環境音,雨音,波音,集中,安眠"),
- "tr":    ("Kulak Çınlaması: Tyst", "Sakin yağmur ve doğa sesleri", "tinnitus,uğultu,beyaz,gürültü,uyku,rahatlama,müzik,odak,gece,dalga"),
-}
-# The playbook's zero-duplication rule, and our own wording rules.
 BANNED = r"\b(therapeutic|therapy|cure|relief|treat\w*|heal\w*)\b"
 
-def words(s):
-    return [w for w in re.split(r"[\s,:&!?.]+", unicodedata.normalize("NFC", s).lower()) if len(w) > 1]
+
+def words(text):
+    text = unicodedata.normalize("NFC", text).lower()
+    return [w for w in re.split(r"[\s,:&!?.]+", text) if len(w) > 1]
+
+
+def write(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(value.rstrip() + "\n")
+
 
 def main():
     bad = []
-    for locale, (name, subtitle, keywords) in L.items():
-        if locale == "en-CA": keywords = keywords.replace("therapeutic,", "ocean,")
-        if locale == "ja": keywords = keywords.replace("", "")
-        # drop any keyword already present in the visible fields
-        seen = set(words(name)) | set(words(subtitle))
-        kept = []
-        for k in keywords.split(","):
-            if k.lower() not in seen: kept.append(k); seen.add(k.lower())
-        while len(",".join(kept)) > 100: kept.pop()
-        keywords = ",".join(kept)
-        for label, value, limit in (("name", name, 30), ("subtitle", subtitle, 30), ("keywords", keywords, 100)):
-            if len(value) > limit: bad.append(f"{locale} {label}: {len(value)}/{limit}")
-            if re.search(BANNED, value, re.I): bad.append(f"{locale} {label}: banned wording")
-        dup = set(words(name)) & set(words(subtitle))
-        if dup: bad.append(f"{locale}: repeated in name and subtitle: {dup}")
+
+    def limit(locale, field, value, maximum, size=len):
+        if size(value) > maximum:
+            bad.append(f"{locale} {field}: {size(value)}/{maximum}")
+
+    for old in ("metadata", "custom-pages", "in-app-purchases"):
+        shutil.rmtree(ROOT / "Store" / old, ignore_errors=True)
+
+    for locale, (copy, _, _) in LOCALES.items():
+        name, subtitle = copy["name"], copy["subtitle"]
+        repeated = set(words(name)) & set(words(subtitle))
+        if repeated:
+            bad.append(f"{locale}: repeated in name and subtitle: {repeated}")
+        listed = [k for group in copy["keywords"].values() for k in group.split(",")]
+        visible = set(words(name)) | set(words(subtitle))
+        for k in listed:
+            if listed.count(k) > 1 or k.lower() in visible:
+                bad.append(f"{locale} keyword repeated: {k}")
+        keywords = ",".join(listed)
+        limit(locale, "name", name, 30)
+        limit(locale, "subtitle", subtitle, 30)
+        limit(locale, "keywords (bytes)", keywords, 100, lambda s: len(s.encode()))
+        limit(locale, "description", copy["description"], 4000)
+        for page, text in copy["promo"].items():
+            limit(locale, f"promo {page}", text, 170)
+        for page, (slots, _) in PAGES.items():
+            for _, caption in slots:
+                if caption not in copy["captions"]:
+                    bad.append(f"{locale}: no caption {caption} for {page}")
+            if page not in copy["promo"] or (page != "default" and page not in copy["keywords"]):
+                bad.append(f"{locale}: no promo or keywords for {page}")
+        for product, (title, detail) in copy["iap"].items():
+            limit(locale, f"{product} name", title, 30)
+            limit(locale, f"{product} description", detail, 45)
+
         folder = ROOT / "Store/metadata" / locale
-        folder.mkdir(parents=True, exist_ok=True)
-        for file, value in (("name", name), ("subtitle", subtitle), ("keywords", keywords)):
-            (folder / f"{file}.txt").write_text(value + "\n")
-        print(f"{locale:6} {len(name):2}/30 {len(subtitle):2}/30 {len(keywords):3}/100  {name} | {subtitle}")
-    for b in bad: print("PROBLEM", b)
+        for file, value in (("name", name), ("subtitle", subtitle), ("keywords", keywords),
+                            ("promotional_text", copy["promo"]["default"]), ("description", copy["description"])):
+            write(folder / f"{file}.txt", value)
+            if re.search(BANNED, value, re.I):
+                bad.append(f"{locale} {file}: banned wording")
+
+        for page, (slots, link) in PAGES.items():
+            if page == "default":
+                continue
+            folder = ROOT / "Store/custom-pages" / page / locale
+            write(folder / "promotional_text.txt", copy["promo"][page])
+            write(folder / "keywords.txt", copy["keywords"][page])
+            write(folder / "captions.txt", "\n".join(copy["captions"][c] for _, c in slots))
+            write(folder / "deep_link.txt", link)
+
+        write(ROOT / "Store/in-app-purchases" / f"{locale}.txt",
+              "\n".join(f"com.hvndal.tyst.{product} | {title} | {detail}"
+                        for product, (title, detail) in copy["iap"].items()))
+        print(f"{locale:6} name {len(name):2}/30  subtitle {len(subtitle):2}/30  "
+              f"keywords {len(keywords.encode()):3}/100 bytes  {name}")
+
+    for b in bad:
+        print("PROBLEM", b)
     return 1 if bad else 0
+
 
 if __name__ == "__main__":
     sys.exit(main())

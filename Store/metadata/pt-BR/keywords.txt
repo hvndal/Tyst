@@ -1,1 +1,1 @@
-tinnitus,acufeno,apito,branco,marrom,dormir,relaxar,natureza,música,foco,noite,mar
+tinnitus,branco,natureza,apito,acufeno,dormir,noite,relaxar,foco,estudo,música

@@ -56,7 +56,7 @@ struct NowPlayingWidgetView: View {
                 .containerBackground(.clear, for: .widget)
         } else {
             VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
-                Label(state.title, systemImage: state.symbol)
+                Label(LocalizedStringKey(state.title), systemImage: state.symbol)
                     .font(Theme.Typography.caption)
                     .foregroundStyle(Theme.Colors.textSecondary)
                     .lineLimit(1)
@@ -93,7 +93,7 @@ struct PlayingLiveActivity: Widget {
             HStack(spacing: Theme.Spacing.m) {
                 Image(systemName: context.state.symbol).font(Theme.Typography.title)
                     .foregroundStyle(Theme.Colors.accent)
-                Text(context.state.title).font(Theme.Typography.heading)
+                Text(LocalizedStringKey(context.state.title)).font(Theme.Typography.heading)
                     .foregroundStyle(Theme.Colors.textPrimary)
                 Spacer()
                 stopButton
@@ -103,7 +103,7 @@ struct PlayingLiveActivity: Widget {
         } dynamicIsland: { context in
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) { Image(systemName: context.state.symbol) }
-                DynamicIslandExpandedRegion(.center) { Text(context.state.title) }
+                DynamicIslandExpandedRegion(.center) { Text(LocalizedStringKey(context.state.title)) }
                 DynamicIslandExpandedRegion(.trailing) { stopButton }
             } compactLeading: {
                 Image(systemName: "waveform").foregroundStyle(Theme.Colors.accent)

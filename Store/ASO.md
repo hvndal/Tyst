@@ -1,8 +1,18 @@
 # Tyst: App Store pack
 
 Filled from the "Per-App iOS ASO & Launch Audit Template" and the "iOS ASO
-Playbook & Gap Tracker". Locale metadata is in `metadata/`, rebuilt and checked
-by `python3 Tools/make_metadata.py`.
+Playbook & Gap Tracker". Everything below is generated from
+`Tools/store_copy.py` by `python3 Tools/make_metadata.py`, which checks Apple's
+limits (keywords are 100 bytes, not characters).
+
+| Folder | Contents |
+|---|---|
+| `metadata/<locale>/` | name, subtitle, keywords, promotional text, description |
+| `custom-pages/<page>/<locale>/` | promotional text, keywords, screenshot captions, deep link |
+| `in-app-purchases/<locale>.txt` | product id, display name, description |
+
+Locales: en-US, en-GB, en-CA, en-AU, es-ES, es-MX, fr-FR, fr-CA, de-DE, it,
+nl-NL, sv, pt-BR, pt-PT, ja, ko. The app speaks each of them.
 
 ## Snapshot
 | Field | Value |
@@ -15,7 +25,9 @@ by `python3 Tools/make_metadata.py`.
 
 ## Not done yet (needs you)
 - Validate every keyword in Astro or AppTweak. These are drafts, not researched volumes.
-- Native-speaker check of all non-English metadata. The app itself is English only for now.
+- Native-speaker read of every non-English language, in the app and on the store.
+  The translations are machine-written; wellness wording matters most.
+- Crisis lines: ring-check each number before release (`HelpView.swift`).
 - Set the real App Store id and support email in `App/Support.swift`.
 - Age-rating questionnaire (the playbook gives 12 January 2027).
 - Apple Ads: the playbook wants AdServices attribution first. That sends data off
@@ -30,11 +42,15 @@ by `python3 Tools/make_metadata.py`.
 6. "No accounts. No tracking." over settings
 
 ## Custom product pages (keywords are mutually exclusive)
-| Page | Keywords (from the 100-character field) | Slot 1 | Deep link |
+| Page | en-US keywords | Screens | Deep link |
 |---|---|---|---|
-| Sleep | sleep, night | Night screen | tyst://night |
-| Focus | focus, brown | Play Under Other Apps | tyst://play/brown |
-| Match | notched, buzz | Match cards | tyst://match |
+| Sleep | sleep, night | Night screen, sounds, tools | tyst://night |
+| Focus | focus, study, brown | Sounds, cutout, tools | tyst://play/brown |
+| Match | notched, buzz, hissing | Welcome, match cards, cutout | tyst://match |
+
+In App Store Connect each page needs its localisations added one by one.
+Keywords can only be picked from an approved version's keyword field, so assign
+them after the first approval.
 
 ## In-app events (name 30 / short 50 / long 120)
 | Name | Short | Long | Link |

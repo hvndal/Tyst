@@ -38,7 +38,7 @@ struct QuietResetView: View {
                 case .running:
                     Button("Stop") { stop(); dismiss() }.buttonStyle(SecondaryButtonStyle())
                 case .done:
-                    Button("Play \(app.sound.title)") {
+                    Button("Play \(app.sound.localizedTitle)") {
                         dismiss()
                         Task { await app.setPlaying(true) }
                     }
@@ -54,7 +54,7 @@ struct QuietResetView: View {
         .onChange(of: app.disconnects) { stop(); phase = .ready }
     }
 
-    private var title: String {
+    private var title: LocalizedStringKey {
         switch phase {
         case .ready: "60-Second Quiet Reset"
         case .running: "Just listen"
@@ -62,7 +62,7 @@ struct QuietResetView: View {
         }
     }
 
-    private var detail: String {
+    private var detail: LocalizedStringKey {
         switch phase {
         case .ready: "A minute of soft sound, set from your match, that then fades away. Some people notice things feel quieter for a little while."
         case .running: "Let your shoulders drop. The sound will fade on its own."
@@ -79,7 +79,7 @@ struct QuietResetView: View {
             do {
                 try await app.audio.playQuietReset(matchLevel: app.matchLevel)
             } catch {
-                app.message = "Sound could not start. Try again."
+                app.message = String(localized: "Sound could not start. Try again.")
                 phase = .ready
                 return
             }

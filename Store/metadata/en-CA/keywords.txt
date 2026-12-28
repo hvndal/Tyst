@@ -1,1 +1,1 @@
-rain,white,noise,sleep,notched,ocean,buzz,hiss,nature,fan,brown,focus,night,relaxing
+rain,white,noise,nature,notched,buzz,hiss,sleep,night,fan,focus,study,brown

@@ -1,1 +1,1 @@
-tinnitus,bourdonnement,bruit,blanc,brun,dormir,pluie,détente,nature,relaxation,soir
+tinnitus,bruit,blanc,pluie,bourdonnement,dormir,soir,détente,concentration,brun

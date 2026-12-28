@@ -52,7 +52,7 @@ struct StudioView: View {
                     await app.audio.setUserFiles(MusicFolder.files())
                     await app.select(SoundCatalog.sound("mymusic"))
                 } catch {
-                    app.message = "Those files could not be added."
+                    app.message = String(localized: "Those files could not be added.")
                 }
             }
         }
@@ -100,7 +100,7 @@ struct StudioView: View {
                 HStack(spacing: Theme.Spacing.xs) {
                     chip("All", .all)
                     chip("Favourites", .favourites)
-                    ForEach(SoundCategory.allCases) { chip($0.title, .category($0)) }
+                    ForEach(SoundCategory.allCases) { chip($0.titleKey, .category($0)) }
                 }
             }
             .scrollIndicators(.hidden)
@@ -120,7 +120,7 @@ struct StudioView: View {
         }
     }
 
-    private func chip(_ title: String, _ value: Filter) -> some View {
+    private func chip(_ title: LocalizedStringKey, _ value: Filter) -> some View {
         Button {
             withAnimation(reduceMotion ? nil : Motion.snappyControl) { filter = value }
         } label: {
@@ -154,7 +154,7 @@ struct StudioView: View {
         .card()
     }
 
-    private func label(_ title: String, _ detail: String, _ symbol: String) -> some View {
+    private func label(_ title: LocalizedStringKey, _ detail: LocalizedStringKey, _ symbol: String) -> some View {
         Label {
             VStack(alignment: .leading) {
                 Text(title).font(Theme.Typography.bodyStrong).foregroundStyle(Theme.Colors.textPrimary)
@@ -168,6 +168,11 @@ struct StudioView: View {
 
 struct PlayerCard: View {
     @Environment(AppModel.self) private var app
+
+    private var status: LocalizedStringKey {
+        if app.isPreparingMusic { return "Shaping your sound" }
+        return app.isPlaying ? "Playing" : app.sound.category.titleKey
+    }
 
     var body: some View {
         @Bindable var app = app
@@ -187,9 +192,8 @@ struct PlayerCard: View {
                     .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.control))
                     .animation(Motion.fadeIn, value: app.isPreparingMusic)
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                    Text(app.sound.title).font(Theme.Typography.title).lineLimit(2)
-                    Text(app.isPreparingMusic ? "Shaping your sound"
-                         : app.isPlaying ? "Playing" : app.sound.category.title)
+                    Text(app.sound.localizedTitle).font(Theme.Typography.title).lineLimit(2)
+                    Text(status)
                         .font(Theme.Typography.caption)
                         .foregroundStyle(Theme.Colors.textSecondary)
                 }
@@ -222,12 +226,12 @@ struct PlayerCard: View {
                 let sound = SoundCatalog.sound(layer.id)
                 HStack(spacing: Theme.Spacing.s) {
                     Image(systemName: sound.symbol).frame(width: Theme.Spacing.l)
-                    Text(sound.title).font(Theme.Typography.caption).frame(width: 110, alignment: .leading)
+                    Text(sound.localizedTitle).font(Theme.Typography.caption).frame(width: 110, alignment: .leading)
                     Slider(value: Binding(get: { Double(layer.level) },
                                           set: { app.setLayerLevel(layer.id, Float($0)) }), in: 0.1...1) {
-                        Text("\(sound.title) level")
+                        Text("\(sound.localizedTitle) level")
                     }
-                    Button("Remove \(sound.title)", systemImage: "xmark.circle.fill") { app.toggleLayer(sound) }
+                    Button("Remove \(sound.localizedTitle)", systemImage: "xmark.circle.fill") { app.toggleLayer(sound) }
                         .labelStyle(.iconOnly)
                         .frame(width: Theme.Size.tap, height: Theme.Size.tap)
                         .foregroundStyle(Theme.Colors.textTertiary)
@@ -262,7 +266,7 @@ struct SoundTile: View {
                         .strokeBorder(selected ? Theme.Colors.accent : Theme.Colors.stroke,
                                       lineWidth: selected ? Theme.Size.waveLine : Theme.Size.hairline))
                     .overlay(alignment: .topTrailing) { badge }
-                Text(sound.title)
+                Text(sound.localizedTitle)
                     .font(Theme.Typography.caption)
                     .foregroundStyle(selected ? Theme.Colors.accent : Theme.Colors.textPrimary)
                     .lineLimit(2, reservesSpace: true)
@@ -277,7 +281,7 @@ struct SoundTile: View {
                 Button(mixed ? "Remove from mix" : "Add to mix", systemImage: "plus.circle") { app.toggleLayer(sound) }
             }
         }
-        .accessibilityLabel(sound.title + (app.isLocked(sound) ? ", Pro" : ""))
+        .accessibilityLabel(sound.localizedTitle + (app.isLocked(sound) ? ", Pro" : ""))
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 

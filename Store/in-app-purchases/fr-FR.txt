@@ -1,0 +1,4 @@
+com.hvndal.tyst.pro | Tyst Pro | Tous les sons, mélanges et votre musique
+com.hvndal.tyst.tip.small | Petit pourboire | Un petit merci
+com.hvndal.tyst.tip.medium | Gentil pourboire | Un gentil merci
+com.hvndal.tyst.tip.large | Pourboire généreux | Un grand merci

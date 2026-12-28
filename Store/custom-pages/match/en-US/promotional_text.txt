@@ -1,0 +1,1 @@
+A short guided match finds the note closest to your ringing and carves it out of every sound.

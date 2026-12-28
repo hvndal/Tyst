@@ -1,1 +1,1 @@
-white,brown,pink,sleep,notch,buzz,hiss,calm,nature,ocean,study,quiet,soothing,fan,cricket
+white,pink,ocean,nature,notch,buzz,hiss,sleep,calm,quiet,focus,study,brown

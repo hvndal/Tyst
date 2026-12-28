@@ -163,9 +163,9 @@ final class AppModel {
             message = nil
             playingChanged(true)
         } catch AudioError.noFiles {
-            message = "Add a song in Sounds to play My Music."
+            message = String(localized: "Add a song in Sounds to play My Music.")
         } catch {
-            message = "Sound could not start. Try again."
+            message = String(localized: "Sound could not start. Try again.")
         }
     }
 
@@ -280,7 +280,7 @@ final class AppModel {
 
     func save(_ profile: EarProfile) {
         self.profile = profile
-        do { try profileStore.save(profile) } catch { message = "Your sound match could not be saved." }
+        do { try profileStore.save(profile) } catch { message = String(localized: "Your sound match could not be saved.") }
         applyProfile()
     }
 

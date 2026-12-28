@@ -1,1 +1,1 @@
-tinnitus,zumbido,ruido,blanco,rosa,dormir,lluvia,relajación,naturaleza,concentración,mar
+tinnitus,lluvia,ruido,blanco,zumbido,siseo,dormir,noche,relajar,concentración,estudio

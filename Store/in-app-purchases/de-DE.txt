@@ -1,0 +1,4 @@
+com.hvndal.tyst.pro | Tyst Pro | Alle Klänge, Mischen und eigene Musik
+com.hvndal.tyst.tip.small | Kleines Trinkgeld | Ein kleines Dankeschön
+com.hvndal.tyst.tip.medium | Nettes Trinkgeld | Ein herzliches Dankeschön
+com.hvndal.tyst.tip.large | Großes Trinkgeld | Ein großes Dankeschön

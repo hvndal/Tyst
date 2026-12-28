@@ -42,6 +42,41 @@ import UIKit
     }
 }
 
+@MainActor
+@Suite struct LanguageTests {
+    private func bundle(_ language: String) throws -> Bundle {
+        let path = try #require(Bundle.main.path(forResource: language, ofType: "lproj"), "\(language).lproj")
+        return try #require(Bundle(path: path))
+    }
+
+    @Test("Every sound has a name in every language",
+          arguments: ["es", "es-419", "fr", "fr-CA", "de", "it", "nl", "sv", "pt-BR", "pt-PT", "ja", "ko"])
+    func soundNames(language: String) throws {
+        let strings = try bundle(language)
+        for name in SoundCatalog.all.map(\.title) + SoundCategory.allCases.map(\.title) {
+            #expect(strings.localizedString(forKey: name, value: "MISSING", table: nil) != "MISSING", "\(name)")
+        }
+    }
+
+    @Test("Regional wording is kept apart", arguments: [
+        ("es", "Campfire", "Hoguera"), ("es-419", "Campfire", "Fogata"),
+        ("pt-BR", "Night Train", "Trem noturno"), ("pt-PT", "Night Train", "Comboio noturno"),
+        ("fr", "Tumble Dryer", "Sèche-linge"), ("fr-CA", "Tumble Dryer", "Sécheuse"),
+        ("en", "Favourites", "Favorites"), ("en-GB", "Cozy", "Cosy"),
+        ("ja", "Custom Rain", "あなたの雨"), ("ko", "Custom Rain", "맞춤 빗소리"),
+    ])
+    func regions(language: String, key: String, expected: String) throws {
+        #expect(try bundle(language).localizedString(forKey: key, value: "MISSING", table: nil) == expected)
+    }
+
+    @Test func widgetsCarryTheSameLanguages() throws {
+        let plugins = try #require(Bundle.main.builtInPlugInsURL)
+        let widgets = try #require(Bundle(url: plugins.appendingPathComponent("TystWidgetsExtension.appex")))
+        #expect(widgets.path(forResource: "ja", ofType: "lproj") != nil)
+        #expect(widgets.path(forResource: "pt-PT", ofType: "lproj") != nil)
+    }
+}
+
 @Suite struct NotchUnitTests {
     /// Runs the Audio Unit inside an offline engine and checks the cut.
     @Test func unitCutsTheMatchedNote() throws {

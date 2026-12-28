@@ -1,0 +1,272 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Play ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "${applicationName} abspielen"
+            ]
+          }
+        },
+        "en": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Play ${applicationName}"
+            ]
+          }
+        },
+        "en-AU": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Play ${applicationName}"
+            ]
+          }
+        },
+        "en-CA": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Play ${applicationName}"
+            ]
+          }
+        },
+        "en-GB": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Play ${applicationName}"
+            ]
+          }
+        },
+        "es": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Reproducir ${applicationName}"
+            ]
+          }
+        },
+        "es-419": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Reproducir ${applicationName}"
+            ]
+          }
+        },
+        "fr": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Lancer ${applicationName}"
+            ]
+          }
+        },
+        "fr-CA": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Lancer ${applicationName}"
+            ]
+          }
+        },
+        "it": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Riproduci ${applicationName}"
+            ]
+          }
+        },
+        "ja": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "${applicationName}を再生"
+            ]
+          }
+        },
+        "ko": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "${applicationName} 재생"
+            ]
+          }
+        },
+        "nl": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Speel ${applicationName}"
+            ]
+          }
+        },
+        "pt-BR": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Tocar ${applicationName}"
+            ]
+          }
+        },
+        "pt-PT": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Reproduzir ${applicationName}"
+            ]
+          }
+        },
+        "sv": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Spela ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Stop ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "${applicationName} stoppen"
+            ]
+          }
+        },
+        "en": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Stop ${applicationName}"
+            ]
+          }
+        },
+        "en-AU": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Stop ${applicationName}"
+            ]
+          }
+        },
+        "en-CA": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Stop ${applicationName}"
+            ]
+          }
+        },
+        "en-GB": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Stop ${applicationName}"
+            ]
+          }
+        },
+        "es": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Detener ${applicationName}"
+            ]
+          }
+        },
+        "es-419": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Detener ${applicationName}"
+            ]
+          }
+        },
+        "fr": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Arrêter ${applicationName}"
+            ]
+          }
+        },
+        "fr-CA": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Arrêter ${applicationName}"
+            ]
+          }
+        },
+        "it": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Ferma ${applicationName}"
+            ]
+          }
+        },
+        "ja": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "${applicationName}を停止"
+            ]
+          }
+        },
+        "ko": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "${applicationName} 정지"
+            ]
+          }
+        },
+        "nl": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Stop ${applicationName}"
+            ]
+          }
+        },
+        "pt-BR": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Parar ${applicationName}"
+            ]
+          }
+        },
+        "pt-PT": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Parar ${applicationName}"
+            ]
+          }
+        },
+        "sv": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Stoppa ${applicationName}"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

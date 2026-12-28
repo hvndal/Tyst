@@ -15,7 +15,7 @@ struct AudiologistReport: View {
                 .font(Theme.Typography.caption)
             row("Left ear note", notes(profile.leftCenters))
             row("Right ear note", notes(profile.rightCenters))
-            row("Cut width", profile.width == .half ? "1/2 octave" : "1 octave")
+            row("Cut width", profile.width == .half ? String(localized: "1/2 octave") : String(localized: "1 octave"))
             row("Match level", String(format: "%.0f dBFS", profile.matchLevel))
             row("Match confidence", "\(Int(profile.confidence * 100))%")
             Text("Quiet-point chart (dB relative to full scale)").font(Theme.Typography.heading)
@@ -33,10 +33,10 @@ struct AudiologistReport: View {
     }
 
     private func notes(_ values: [Double]) -> String {
-        values.isEmpty ? "none" : values.map { "\(Int($0.rounded())) Hz" }.joined(separator: ", ")
+        values.isEmpty ? String(localized: "none") : values.map { "\(Int($0.rounded())) Hz" }.joined(separator: ", ")
     }
 
-    private func row(_ name: String, _ value: String) -> some View {
+    private func row(_ name: LocalizedStringKey, _ value: String) -> some View {
         HStack {
             Text(name).font(Theme.Typography.bodyStrong)
             Spacer()

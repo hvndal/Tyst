@@ -1,0 +1,4 @@
+com.hvndal.tyst.pro | Tyst Pro | Tutti i suoni, mix e la tua musica
+com.hvndal.tyst.tip.small | Piccola mancia | Un piccolo grazie
+com.hvndal.tyst.tip.medium | Mancia gentile | Un grazie di cuore
+com.hvndal.tyst.tip.large | Mancia generosa | Un grande grazie

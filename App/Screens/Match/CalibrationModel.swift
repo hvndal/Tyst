@@ -202,14 +202,14 @@ final class CalibrationModel {
         do {
             let points = try await HearingChartReader().latest()
             guard !points.isEmpty else {
-                importMessage = "No chart found in Apple Health. Try the beep check instead."
+                importMessage = String(localized: "No chart found in Apple Health. Try the beep check instead.")
                 return
             }
             imported = points
             check = HearingCheck(frequencies: [1000, 8000])
             startCheck()
         } catch {
-            importMessage = "Apple Health could not be read. Try the beep check instead."
+            importMessage = String(localized: "Apple Health could not be read. Try the beep check instead.")
         }
     }
 

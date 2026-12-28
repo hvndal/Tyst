@@ -31,13 +31,13 @@ struct ToolsView: View {
         }
     }
 
-    private func pro(_ title: String, _ detail: String, _ symbol: String, _ mode: CalibrationMode) -> some View {
+    private func pro(_ title: LocalizedStringKey, _ detail: LocalizedStringKey, _ symbol: String, _ mode: CalibrationMode) -> some View {
         row(title, detail, symbol, locked: !app.isPro) {
             app.sheet = app.isPro ? .match(mode) : .paywall("piano")
         }
     }
 
-    private func row(_ title: String, _ detail: String, _ symbol: String, locked: Bool = false,
+    private func row(_ title: LocalizedStringKey, _ detail: LocalizedStringKey, _ symbol: String, locked: Bool = false,
                      action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack(spacing: Theme.Spacing.m) {

@@ -24,6 +24,13 @@ cards (see `docs/ASSETS.md`).
 | `Store` | App Store metadata and ASO plan |
 | `Tools` | Project, art, sound bank and metadata generators; lint; CI helpers |
 
+## Languages
+The app and store pages ship in US, UK, Canadian and Australian English, Spain
+and Latin American Spanish, French (France, Canada), German, Italian, Dutch,
+Swedish, Portuguese (Brazil, Portugal), Japanese and Korean. Edit the tables in
+`Tools/strings/`, then run `python3 Tools/make_strings.py`. Store text lives in
+`Tools/store_copy.py`. The lint fails if on-screen text has no translation.
+
 ## Checks
 ```
 python3 Tools/lint.py                 # wording, plain English, colour tokens

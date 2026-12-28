@@ -17,7 +17,7 @@ struct NightView: View {
                     Text(context.date, style: .time).font(Theme.Typography.numeral)
                         .contentTransition(.numericText())
                 }
-                Text(app.sound.title).font(Theme.Typography.heading)
+                Text(app.sound.localizedTitle).font(Theme.Typography.heading)
                 Button {
                     Task { await app.togglePlay() }
                 } label: {

@@ -1,1 +1,1 @@
-tinnitus,sifflement,bourdonnement,bruit,blanc,rose,sommeil,détente,nature,musique,nuit
+tinnitus,bruit,blanc,nature,sifflement,brun,sommeil,nuit,détente,concentration,étude

@@ -1,0 +1,4 @@
+com.hvndal.tyst.pro | Tyst Pro | 全サウンド、ミックス、自分の音楽
+com.hvndal.tyst.tip.small | 小さなチップ | ささやかなお礼
+com.hvndal.tyst.tip.medium | やさしいチップ | 心からのお礼
+com.hvndal.tyst.tip.large | 大きなチップ | 大きな感謝

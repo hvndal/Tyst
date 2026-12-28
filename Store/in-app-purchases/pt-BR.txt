@@ -1,0 +1,4 @@
+com.hvndal.tyst.pro | Tyst Pro | Todos os sons, misturas e sua música
+com.hvndal.tyst.tip.small | Gorjeta pequena | Um pequeno obrigado
+com.hvndal.tyst.tip.medium | Gorjeta gentil | Um obrigado gentil
+com.hvndal.tyst.tip.large | Gorjeta generosa | Um grande obrigado
