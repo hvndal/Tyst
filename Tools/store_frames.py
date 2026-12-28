@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Puts each language's caption over its screenshot, at App Store size.
-  store_frames.py --list    what store_shots.sh has to capture
-  store_frames.py           shots/store-raw -> shots/store/<locale>/<page>/N.png"""
+  store_frames.py --list [locale...]  what store_shots.sh has to capture
+  store_frames.py [locale...]         shots/store-raw -> shots/store/<locale>/<page>/N.png"""
 import pathlib, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -60,13 +60,15 @@ def frame(shot, caption, language):
     return canvas
 
 def main():
+    wanted = [a for a in sys.argv[1:] if a != "--list"] or list(LOCALES)
+    chosen = {locale: LOCALES[locale] for locale in wanted}
     if "--list" in sys.argv:
-        for locale, (_, language, region) in LOCALES.items():
+        for locale, (_, language, region) in chosen.items():
             print(locale, language, region, " ".join(SCREENS))
         return
     from PIL import Image
     made = 0
-    for locale, (copy, language, _) in LOCALES.items():
+    for locale, (copy, language, _) in chosen.items():
         for page, (slots, _) in PAGES.items():
             folder = ROOT / "shots/store" / locale / page
             folder.mkdir(parents=True, exist_ok=True)

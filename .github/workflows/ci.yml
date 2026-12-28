@@ -60,9 +60,18 @@ jobs:
           if-no-files-found: ignore
 
   # Every store language: screenshots, captioned frames, and a layout sample.
+  # Split four ways because a capture takes about half a minute on this pool.
   store-screenshots:
     runs-on: macos-26-intel
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { group: 1, locales: "de-DE ja ko fr-FR" }
+          - { group: 2, locales: "es-ES es-MX pt-BR pt-PT" }
+          - { group: 3, locales: "it nl-NL sv fr-CA" }
+          - { group: 4, locales: "en-US en-GB en-CA en-AU" }
     steps:
       - uses: actions/checkout@v4
       - name: Pick a simulator
@@ -78,12 +87,22 @@ jobs:
           xcrun simctl boot "$DEVICE" 2>/dev/null || true
           xcrun simctl bootstatus "$DEVICE" -b >/dev/null
           xcrun simctl status_bar "$DEVICE" override --time 9:41 --batteryLevel 100 >/dev/null 2>&1 || true
-          bash Tools/store_shots.sh "$DEVICE"
-          python3 Tools/store_frames.py
-          python3 Tools/sheet.py build shots/store/ja/default/1.png shots/store/ko/default/2.png \
-            shots/store-raw/de-DE/welcome.png shots/store-raw/de-DE/home.png shots/store-raw/de-DE/cards.png \
-            shots/store-raw/de-DE/tools.png shots/store-raw/fr-FR/cards.png shots/store-raw/es-MX/welcome.png \
-            shots/store-raw/ja/welcome.png shots/store-raw/ja/tools.png
+          bash Tools/store_shots.sh "$DEVICE" ${{ matrix.locales }}
+          python3 Tools/store_frames.py ${{ matrix.locales }}
+      - name: Layout sample
+        run: |
+          # One framed picture and a few raw screens per language in the group.
+          pictures=()
+          screens=(welcome tools cards home)
+          i=0
+          for locale in ${{ matrix.locales }}; do
+            pictures+=("shots/store/$locale/default/1.png" "shots/store-raw/$locale/${screens[$i]}.png")
+            i=$((i + 1))
+          done
+          for locale in ${{ matrix.locales }}; do
+            [ ${#pictures[@]} -lt 10 ] && pictures+=("shots/store-raw/$locale/welcome.png")
+          done
+          python3 Tools/sheet.py build "${pictures[@]:0:10}"
       - name: Language sheet 1
         run: python3 Tools/sheet.py emit 0
       - name: Language sheet 2
@@ -95,6 +114,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: store-screenshots
-          path: shots/store/**/*.png
+          name: store-screenshots-${{ matrix.group }}
+          path: |
+            shots/store/**/*.png
+            *.log
           if-no-files-found: ignore

@@ -14,6 +14,6 @@ for screen in "$@"; do
   sleep 7
   xcrun simctl io "$DEVICE" screenshot "shots/$screen.png" >/dev/null 2>&1
   if ! xcrun simctl spawn "$DEVICE" launchctl list 2>/dev/null | grep -q com.hvndal.tyst; then
-    echo "::error title=crashed::the app was not running on $screen"
+    python3 Tools/crash.py "crashed on $screen"
   fi
 done
